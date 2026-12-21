@@ -1,0 +1,9 @@
+{
+  "unit": "metres",
+  "human": { "target": 1.8 },
+  "firstborn": { "min": 2.3, "target": 2.35, "max": 2.4 },
+  "primaris": { "min": 2.6, "target": 2.65, "max": 2.7 },
+  "gravisAndTerminator": { "min": 2.7, "target": 3.1, "max": 3.4 },
+  "custodes": { "min": 2.9, "target": 2.95, "max": 3.0 },
+  "primarch": { "min": 3.0, "typicalUpper": 4.3, "allowTaller": true }
+}

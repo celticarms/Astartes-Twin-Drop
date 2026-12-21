@@ -1,0 +1,307 @@
+[
+  {
+    "table": "WDEF",
+    "add": {
+      "local.ironwake:combatKnife": {
+        "prop": "local.ironwake:combatKnifeModel",
+        "cls": "melee",
+        "eff": 1.55,
+        "range": 1.55,
+        "minRange": 0,
+        "dmg": 59,
+        "matDmg": 17,
+        "ap": 2,
+        "acc": 0.96,
+        "tracer": 0,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 0.49,
+        "cdSingle": 0.49,
+        "gap": 0.49,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0,
+        "recover": 3,
+        "supp": 0,
+        "suppR": 0,
+        "pen": 0
+      },
+      "local.ironwake:chainsword": {
+        "prop": "local.ironwake:chainswordModel",
+        "cls": "melee",
+        "eff": 2.15,
+        "range": 2.15,
+        "minRange": 0,
+        "dmg": 59,
+        "matDmg": 17,
+        "ap": 4,
+        "acc": 0.96,
+        "tracer": 0,
+        "modes": [
+          "burst"
+        ],
+        "mode": "burst",
+        "rof": 0.25,
+        "cdSingle": 0.86,
+        "gap": 0.86,
+        "burstN": 2,
+        "autoN": [
+          2,
+          2
+        ],
+        "recoil": 0,
+        "recover": 3,
+        "supp": 0,
+        "suppR": 0,
+        "pen": 0
+      },
+      "local.ironwake:powerSword": {
+        "prop": "local.ironwake:powerSwordModel",
+        "cls": "melee",
+        "eff": 2.25,
+        "range": 2.25,
+        "minRange": 0,
+        "dmg": 139,
+        "matDmg": 39,
+        "ap": 10,
+        "acc": 0.96,
+        "tracer": 0,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 1.04,
+        "cdSingle": 1.04,
+        "gap": 1.04,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0,
+        "recover": 3,
+        "supp": 0,
+        "suppR": 0,
+        "pen": 0
+      },
+      "local.ironwake:thunderHammer": {
+        "prop": "local.ironwake:thunderHammerModel",
+        "cls": "melee",
+        "eff": 2.1,
+        "range": 2.1,
+        "minRange": 0,
+        "dmg": 205,
+        "matDmg": 57,
+        "ap": 13,
+        "acc": 0.96,
+        "tracer": 0,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 1.64,
+        "cdSingle": 1.64,
+        "gap": 1.64,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0,
+        "recover": 3,
+        "supp": 0,
+        "suppR": 0,
+        "pen": 0
+      },
+      "local.ironwake:powerFist": {
+        "prop": "local.ironwake:powerFistModel",
+        "cls": "melee",
+        "eff": 1.48,
+        "range": 1.48,
+        "minRange": 0,
+        "dmg": 172,
+        "matDmg": 48,
+        "ap": 12,
+        "acc": 0.96,
+        "tracer": 0,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 1.22,
+        "cdSingle": 1.22,
+        "gap": 1.22,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0,
+        "recover": 3,
+        "supp": 0,
+        "suppR": 0,
+        "pen": 0
+      }
+    }
+  },
+  {
+    "table": "WEAPONS",
+    "patch": {
+      "local.ironwake:combatKnife": {
+        "melee": true
+      },
+      "local.ironwake:chainsword": {
+        "melee": true
+      },
+      "local.ironwake:powerSword": {
+        "melee": true
+      },
+      "local.ironwake:thunderHammer": {
+        "melee": true
+      },
+      "local.ironwake:powerFist": {
+        "melee": true
+      }
+    }
+  },
+  {
+    "table": "GUNS",
+    "add": {
+      "local.ironwake:combatKnife": {
+        "name": "Combat Knife",
+        "cost": 8,
+        "roles": [
+          "leader",
+          "rifleman",
+          "gunner",
+          "medic",
+          "engineer",
+          "recon"
+        ]
+      },
+      "local.ironwake:chainsword": {
+        "name": "Chainsword",
+        "cost": 20,
+        "roles": [
+          "leader",
+          "rifleman",
+          "gunner",
+          "medic",
+          "engineer",
+          "recon"
+        ]
+      },
+      "local.ironwake:powerSword": {
+        "name": "Power Sword",
+        "cost": 32,
+        "roles": [
+          "leader",
+          "rifleman",
+          "gunner",
+          "medic",
+          "engineer",
+          "recon"
+        ]
+      },
+      "local.ironwake:thunderHammer": {
+        "name": "Thunder Hammer",
+        "cost": 41,
+        "roles": [
+          "leader",
+          "rifleman",
+          "gunner",
+          "medic",
+          "engineer",
+          "recon"
+        ]
+      },
+      "local.ironwake:powerFist": {
+        "name": "Power Fist",
+        "cost": 35,
+        "roles": [
+          "leader",
+          "rifleman",
+          "gunner",
+          "medic",
+          "engineer",
+          "recon"
+        ]
+      }
+    }
+  },
+  {
+    "table": "WINFO",
+    "add": {
+      "local.ironwake:combatKnife": {
+        "cls": "Melee",
+        "model": "Combat Knife",
+        "maker": "Chapter Armoury",
+        "cal": "Blade",
+        "kg": 1.4,
+        "side": "squad",
+        "act": "Quick thrusts against lightly armoured targets.",
+        "d": [
+          "A fast blade for fighting at arm’s length.",
+          "Includes a Bolt Pistol that fires at range and between strikes."
+        ]
+      },
+      "local.ironwake:chainsword": {
+        "cls": "Melee",
+        "model": "Chainsword",
+        "maker": "Chapter Armoury",
+        "cal": "Blade",
+        "kg": 7.8,
+        "side": "squad",
+        "act": "Paired cuts for sustained close combat.",
+        "d": [
+          "A motor-driven chain bites twice in quick succession.",
+          "Includes a Bolt Pistol that fires at range and between strikes."
+        ]
+      },
+      "local.ironwake:powerSword": {
+        "cls": "Melee",
+        "model": "Power Sword",
+        "maker": "Chapter Armoury",
+        "cal": "Blade",
+        "kg": 5.7,
+        "side": "squad",
+        "act": "Deliberate single strikes with high armour penetration.",
+        "d": [
+          "A powered edge for cutting through heavy armour.",
+          "Includes a Bolt Pistol that fires at range and between strikes."
+        ]
+      },
+      "local.ironwake:thunderHammer": {
+        "cls": "Melee",
+        "model": "Thunder Hammer",
+        "maker": "Chapter Armoury",
+        "cal": "Power hammer",
+        "kg": 16.5,
+        "side": "squad",
+        "act": "Heavy overhead blows with a long recovery.",
+        "d": [
+          "A power hammer for crushing heavy armour.",
+          "Includes a Bolt Pistol that fires at range and between strikes."
+        ]
+      },
+      "local.ironwake:powerFist": {
+        "cls": "Melee",
+        "model": "Power Fist",
+        "maker": "Chapter Armoury",
+        "cal": "Gauntlet",
+        "kg": 11.3,
+        "side": "squad",
+        "act": "Short punches that break heavy armour.",
+        "d": [
+          "An armoured gauntlet with a powered striking face.",
+          "Includes a Bolt Pistol that fires at range and between strikes."
+        ]
+      }
+    }
+  }
+]

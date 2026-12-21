@@ -1,0 +1,174 @@
+[
+  {
+    "table": "WDEF",
+    "add": {
+      "local.ironwake:assaultCannon": {
+        "prop": "local.ironwake:assaultCannonModel",
+        "cls": "mg",
+        "sfx": "hmg",
+        "tracer": 16747315,
+        "eff": 23,
+        "range": 33,
+        "dmg": 49,
+        "matDmg": 17,
+        "ap": 4,
+        "acc": 0.59,
+        "modes": [
+          "burst",
+          "auto"
+        ],
+        "mode": "burst",
+        "rof": 0.066,
+        "cdSingle": 0.43,
+        "gap": 0.62,
+        "burstN": 6,
+        "autoN": [
+          6,
+          6
+        ],
+        "recoil": 0.082,
+        "recover": 1.25,
+        "supp": 0.22,
+        "suppR": 4.9,
+        "pen": 3,
+        "moveK": 0.8,
+        "mag": 96,
+        "mags": 4,
+        "reload": 3.85
+      },
+      "local.ironwake:chainfist": {
+        "prop": "local.ironwake:chainfistModel",
+        "cls": "melee",
+        "eff": 1.73,
+        "range": 1.73,
+        "minRange": 0,
+        "dmg": 164,
+        "matDmg": 208,
+        "ap": 18,
+        "acc": 0.96,
+        "tracer": 0,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 1.29,
+        "cdSingle": 1.29,
+        "gap": 1.29,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0,
+        "recover": 3,
+        "supp": 0,
+        "suppR": 0,
+        "pen": 0
+      },
+      "local.ironwake:lightningClaw": {
+        "prop": "local.ironwake:lightningClawModel",
+        "cls": "melee",
+        "eff": 1.74,
+        "range": 1.74,
+        "minRange": 0,
+        "dmg": 92,
+        "matDmg": 16,
+        "ap": 6,
+        "acc": 0.96,
+        "tracer": 0,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 0.42,
+        "cdSingle": 0.42,
+        "gap": 0.42,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0,
+        "recover": 3,
+        "supp": 0,
+        "suppR": 0,
+        "pen": 0
+      }
+    }
+  },
+  {
+    "table": "WEAPONS",
+    "patch": {
+      "local.ironwake:chainfist": {
+        "melee": true
+      },
+      "local.ironwake:lightningClaw": {
+        "melee": true
+      }
+    }
+  },
+  {
+    "table": "GUNS",
+    "add": {
+      "local.ironwake:assaultCannon": {
+        "name": "Assault Cannon",
+        "cost": 0,
+        "roles": []
+      },
+      "local.ironwake:chainfist": {
+        "name": "Chainfist",
+        "cost": 0,
+        "roles": []
+      },
+      "local.ironwake:lightningClaw": {
+        "name": "Lightning Claw",
+        "cost": 0,
+        "roles": []
+      }
+    }
+  },
+  {
+    "table": "WINFO",
+    "add": {
+      "local.ironwake:assaultCannon": {
+        "model": "Assault Cannon",
+        "maker": "Terminator Armoury",
+        "cls": "Rotary cannon",
+        "cal": "Rotary",
+        "kg": 26,
+        "side": "squad",
+        "act": "Burst",
+        "d": [
+          "Six rotating barrels. A sustained burst shreds light armour.",
+          "Issued aboard ship with Indomitus armour."
+        ]
+      },
+      "local.ironwake:chainfist": {
+        "model": "Chainfist",
+        "maker": "Terminator Armoury",
+        "cls": "Melee",
+        "cal": "Gauntlet",
+        "kg": 13,
+        "side": "squad",
+        "act": "Strike",
+        "d": [
+          "A powered cutting edge for breaching vehicles.",
+          "Issued aboard ship with Indomitus armour."
+        ]
+      },
+      "local.ironwake:lightningClaw": {
+        "model": "Lightning Claw",
+        "maker": "Terminator Armoury",
+        "cls": "Melee",
+        "cal": "Gauntlet",
+        "kg": 8,
+        "side": "squad",
+        "act": "Strike",
+        "d": [
+          "Energised talons for rapid infantry attacks.",
+          "Issued aboard ship with Indomitus armour."
+        ]
+      }
+    }
+  }
+]

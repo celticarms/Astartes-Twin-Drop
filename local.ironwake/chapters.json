@@ -1,0 +1,65 @@
+{
+  "patterns": {
+    "hazard": [[-0.066,0,0.026,0.11,-0.45],[-0.022,0,0.026,0.11,-0.45],[0.022,0,0.026,0.11,-0.45],[0.066,0,0.026,0.11,-0.45]],
+    "bolt": [[0.002,0.038,0.017,0.08,-0.64],[0,0.006,0.064,0.017,0.08],[0,-0.028,0.017,0.09,-0.64]],
+    "band": [[0,0.051,0.129,0.017,0],[0,0.011,0.129,0.017,0],[0,-0.029,0.129,0.017,0]],
+    "rune": [[-0.023,0,0.014,0.119,0],[0,0.037,0.058,0.013,0.47],[0,-0.002,0.058,0.013,-0.47],[0,-0.03,0.061,0.013,0.62]],
+    "scale": [[-0.026,0.032,0.062,0.015,-0.6],[0.026,0.032,0.062,0.015,0.6],[-0.026,-0.011,0.062,0.015,-0.6],[0.026,-0.011,0.062,0.015,0.6]],
+    "fang": [[-0.025,0,0.033,0.112,0.35],[0.025,0,0.033,0.112,-0.35]],
+    "tactical": [[0,-0.008,0.038,0.095,0],[-0.022,0.033,0.065,0.023,0.79],[0.022,0.033,0.065,0.023,-0.79]]
+  },
+  "groups": {
+    "Loyalist": [
+      "Dark Angels",
+      "White Scars",
+      "Space Wolves",
+      "Imperial Fists",
+      "Blood Angels",
+      "Iron Hands",
+      "Ultramarines",
+      "Salamanders",
+      "Raven Guard"
+    ],
+    "Chaos": [
+      "Emperor's Children",
+      "Iron Warriors",
+      "Night Lords",
+      "World Eaters",
+      "Death Guard",
+      "Thousand Sons",
+      "Black Legion",
+      "Word Bearers",
+      "Alpha Legion"
+    ]
+  },
+  "marks": {
+    "White Scars": ["bolt","#c41923"],
+    "Space Wolves": ["fang","#ac2025"],
+    "Ultramarines": ["tactical","#f2f0e7"],
+    "Iron Warriors": ["hazard","#ffc122"],
+    "Night Lords": ["bolt","#96dafa"],
+    "Thousand Sons": ["band","#ffca21"],
+    "Word Bearers": ["rune","#dac8a4"],
+    "Alpha Legion": ["scale","#73d1ca"]
+  },
+  "schemes": {
+    "Dark Angels": ["#104832","#104832","#ae8a47","#ff201a","#eddfbc"],
+    "White Scars": ["#eeeae1","#f5f4ed","#b21920","#ff201a","#b21920"],
+    "Space Wolves": ["#87a3bb","#edbb39","#252d38","#ff201a","#a72126"],
+    "Imperial Fists": ["#ffcb20","#ffcb20","#a91e25","#ff201a","#191d24"],
+    "Blood Angels": ["#d62426","#d62426","#181a1f","#54fa78","#efbd57"],
+    "Iron Hands": ["#15191f","#15191f","#d2dbe2","#ff201a","#e4e9e8"],
+    "Ultramarines": ["#214ea5","#214ea5","#d8a343","#ff201a","#f2f0e7"],
+    "Salamanders": ["#329b37","#181d20","#e3ad43","#ffb622","#efb037","#329b37","#16191c"],
+    "Raven Guard": ["#151922","#14181f","#c3272b","#ff201a","#f1f1ec"],
+    "Emperor's Children": ["#f74fac","#15131b","#e2b354","#65fbbe","#f7c979"],
+    "Iron Warriors": ["#555b60","#16191e","#a48345","#ff201a","#c3a356"],
+    "Night Lords": ["#162962","#101e50","#b49560","#ff201a","#c4cddd"],
+    "World Eaters": ["#ac121c","#9c141a","#bd893c","#56fa83","#dcab58"],
+    "Death Guard": ["#7a8743","#515d34","#947345","#ffb32e","#b6562c"],
+    "Thousand Sons": ["#0985ac","#174796","#f2ba25","#68ff95","#ffc933"],
+    "Black Legion": ["#111217","#111217","#e3b13e","#ff201a","#e3b13e"],
+    "Word Bearers": ["#811426","#741224","#b9c2cb","#64f68c","#d5d9d3"],
+    "Alpha Legion": ["#14868c","#136474","#c0cbd1","#ff201a","#c4d3da"]
+  }
+}

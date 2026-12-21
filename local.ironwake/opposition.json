@@ -1,0 +1,37 @@
+{
+  "Loyalist": {
+    "name": "Loyalist Space Marines",
+    "short": "Loyalists",
+    "glyph": "star",
+    "col": "#467dcc",
+    "code": "IMP",
+    "info": "An Imperial strike force hunting Chaos Marines. All nine Loyalist Chapters contribute riflemen, breachers and heavy gunners.",
+    "line": "Ultramarines",
+    "assault": "Blood Angels",
+    "support": "Imperial Fists"
+  },
+  "Chaos": {
+    "name": "Chaos Space Marines",
+    "short": "Chaos",
+    "glyph": "diamond",
+    "col": "#c74939",
+    "code": "CSM",
+    "info": "A Chaos strike force hunting Loyalist Marines. All nine Traitor Legions contribute riflemen, breachers and heavy gunners.",
+    "line": "Black Legion",
+    "assault": "World Eaters",
+    "support": "Iron Warriors"
+  },
+  "marine": {
+    "baseHp": 400,
+    "zones": {"head":10,"torso":20,"arm":15,"leg":15}
+  },
+  "indomitus": {
+    "baseHp": 400,
+    "zones": {"head":15,"torso":30,"arm":23,"leg":23}
+  },
+  "roles": {
+    "line": {"title":"Rifleman","weight":5,"gun":"boltRifle","threat":2,"unlock":1,"speed":3.25,"mode":"assault","kit":"plate"},
+    "assault": {"title":"Breacher","weight":3,"gun":"boltCarbine","threat":1.9,"unlock":1,"speed":3.8,"mode":"flank","kit":"plate"},
+    "support": {"title":"Gunner","weight":2,"gun":"heavyBolter","threat":3.3,"unlock":2,"speed":2.75,"mode":"suppress","kit":"heavy"}
+  }
+}

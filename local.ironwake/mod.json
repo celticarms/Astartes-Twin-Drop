@@ -1,0 +1,15 @@
+{
+  "id": "local.ironwake",
+  "name": "Astartes | Twin Drop",
+  "version": "0.24.4",
+  "script": "main.js",
+  "requires": {
+    "caps": [
+      "table:OUTFITS",
+      "table:CRAFT",
+      "table:VEHICLES",
+      "table:WEAPONS"
+    ]
+  },
+  "description": "Choose one of 18 Loyalist or Chaos schemes. Drop ten Marines in paired pods or refit aboard ship and teleport five Indomitus Terminators. Includes Deathwing plate, Apothecaries, bolt weapons and vehicle refits. Allow code for these systems. Uses internal game methods."
+}

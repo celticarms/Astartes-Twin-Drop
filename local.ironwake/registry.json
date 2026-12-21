@@ -1,0 +1,447 @@
+[
+  {"id":"local.ironwake:meltaMount","name":"Multi-melta","bbox":[2.98,1.14,1.54],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:talonMount","name":"Las-talon and heavy bolters","bbox":[4.71,1.67,3.16],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:cannonMount","name":"Heavy onslaught and lascannons","bbox":[4.71,1.67,3.16],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:twinLasMount","name":"Las-talon and lascannons","bbox":[4.71,1.67,3.16],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:fragMount","name":"Lancer and Fragstorm launchers","bbox":[8.1,1.67,3.16],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:thunderhawkTransporter","name":"Thunderhawk Transporter","bbox":[27,7.8,20],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:invader","name":"Invader ATV","bbox":[4.6,1.95,2.82],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:outrider","name":"Outrider","bbox":[3.8,1.92,1.36],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:repulsor","name":"Repulsor","bbox":[9.4,3.38,4.84],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:gladiator","name":"Gladiator Lancer","bbox":[8.3,2.78,4.42],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:onslaughtMount","name":"Invader turret","bbox":[2.98,1.14,1.54],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:repulsorMount","name":"Repulsor turret","bbox":[4.71,1.67,3.16],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {"id":"local.ironwake:lancerMount","name":"Lancer turret","bbox":[8.1,1.67,3.16],"worlds":["units-friendly"],"source":"module","placeholder":false},
+  {
+    "id": "local.ironwake:boltRifleModel",
+    "name": "Bolt Rifle",
+    "description": "An all-rounder for the front rank.",
+    "bbox": [
+      0.895,
+      0.371,
+      0.128
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:boltCarbineModel",
+    "name": "Bolt Carbine",
+    "description": "A compact weapon for fighting around buildings.",
+    "bbox": [
+      0.689,
+      0.301,
+      0.128
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:marksmanCarbineModel",
+    "name": "Marksman Bolt Carbine",
+    "description": "A magnified optic rewards a steady position.",
+    "bbox": [
+      1.07,
+      0.371,
+      0.128
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:heavyBolterModel",
+    "name": "Heavy Bolter",
+    "description": "Sustained fire suppresses groups of infantry.",
+    "bbox": [
+      1.088,
+      0.387,
+      0.244
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:plasmaIncineratorModel",
+    "name": "Plasma Incinerator",
+    "description": "Pierces heavy infantry armour at medium range.",
+    "bbox": [
+      0.92,
+      0.356,
+      0.128
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:meltaRifleModel",
+    "name": "Melta Rifle",
+    "description": "A short-range thermal shot for hard targets.",
+    "bbox": [
+      1.03,
+      0.288,
+      0.194
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:bolterModel",
+    "name": "Bolter",
+    "description": "Rocket-assisted bolts detonate inside the target after penetration.",
+    "bbox": [
+      0.854,
+      0.327,
+      0.128
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:boltPistolModel",
+    "name": "Bolt Pistol",
+    "description": "Issued alongside every Marine melee weapon.",
+    "bbox": [
+      0.501,
+      0.317,
+      0.137
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:stormBolterModel",
+    "name": "Storm Bolter",
+    "description": "Twin barrels put a dense burst into a doorway.",
+    "bbox": [
+      0.811,
+      0.319,
+      0.239
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:plasmaGunModel",
+    "name": "Plasma Gun",
+    "description": "Rapid plasma shots for armoured infantry.",
+    "bbox": [
+      0.86,
+      0.288,
+      0.128
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:plasmaCannonModel",
+    "name": "Plasma Cannon",
+    "description": "A heavy plasma bolt bursts among clustered targets.",
+    "bbox": [
+      1.223,
+      0.338,
+      0.212
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:pyreblasterModel",
+    "name": "Pyreblaster",
+    "description": "A short cone of flame catches several targets at once.",
+    "bbox": [
+      1.025,
+      0.288,
+      0.222
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:heavyFlamerModel",
+    "name": "Heavy Flamer",
+    "description": "A wide jet of burning promethium clears crowded approaches.",
+    "bbox": [
+      1.218,
+      0.391,
+      0.287
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:lascannonModel",
+    "name": "Lascannon",
+    "description": "A charged beam for long-range anti-armour fire.",
+    "bbox": [
+      1.523,
+      0.42,
+      0.191
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:combatKnifeModel",
+    "name": "Combat Knife",
+    "description": "A fast blade for fighting at arm’s length.",
+    "bbox": [
+      0.56,
+      0.154,
+      0.068
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:chainswordModel",
+    "name": "Chainsword",
+    "description": "A motor-driven chain bites twice in quick succession.",
+    "bbox": [
+      1.44,
+      0.293,
+      0.159
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:powerSwordModel",
+    "name": "Power Sword",
+    "description": "A powered edge for cutting through heavy armour.",
+    "bbox": [
+      2,
+      0.484,
+      0.106
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:thunderHammerModel",
+    "name": "Thunder Hammer",
+    "description": "A power hammer for crushing heavy armour.",
+    "bbox": [
+      1.406,
+      0.599,
+      0.24
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:powerFistModel",
+    "name": "Power Fist",
+    "description": "An armoured gauntlet with a powered striking face.",
+    "bbox": [
+      0.618,
+      0.363,
+      0.361
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:assaultCannonModel",
+    "name": "Assault Cannon",
+    "description": "Six rotating barrels. A sustained burst shreds light armour.",
+    "bbox": [
+      1.644,
+      0.548,
+      0.511
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:chainfistModel",
+    "name": "Chainfist",
+    "description": "A powered cutting edge for breaching vehicles.",
+    "bbox": [
+      0.998,
+      0.49,
+      0.361
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:lightningClawModel",
+    "name": "Lightning Claw",
+    "description": "Energised talons for rapid infantry attacks.",
+    "bbox": [
+      1.053,
+      0.395,
+      0.372
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:stormShieldModel",
+    "name": "Storm Shield",
+    "description": "A reinforced shield carried with a thunder hammer.",
+    "bbox": [
+      0.234,
+      1.1,
+      0.76
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.ironwake:cycloneModel",
+    "name": "Cyclone Missile Launcher",
+    "description": "Paired shoulder missile racks.",
+    "bbox": [
+      0.52,
+      0.36,
+      1.36
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  }
+]

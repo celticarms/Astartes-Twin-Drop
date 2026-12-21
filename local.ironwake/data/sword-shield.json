@@ -1,0 +1,79 @@
+[
+  {
+    "table": "WDEF",
+    "add": {
+      "local.ironwake:swordShield": {
+        "prop": "local.ironwake:powerSwordModel",
+        "cls": "melee",
+        "eff": 2.25,
+        "range": 2.25,
+        "minRange": 0,
+        "dmg": 139,
+        "matDmg": 39,
+        "ap": 10,
+        "acc": 0.96,
+        "tracer": 0,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 1.04,
+        "cdSingle": 1.04,
+        "gap": 1.04,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0,
+        "recover": 3,
+        "supp": 0,
+        "suppR": 0,
+        "pen": 0
+      }
+    }
+  },
+  {
+    "table": "WEAPONS",
+    "patch": {
+      "local.ironwake:swordShield": {
+        "melee": true
+      }
+    }
+  },
+  {
+    "table": "GUNS",
+    "add": {
+      "local.ironwake:swordShield": {
+        "name": "Power Sword + Storm Shield",
+        "cost": 45,
+        "roles": [
+          "leader",
+          "rifleman",
+          "gunner",
+          "medic",
+          "engineer",
+          "recon"
+        ]
+      }
+    }
+  },
+  {
+    "table": "WINFO",
+    "add": {
+      "local.ironwake:swordShield": {
+        "cls": "Melee",
+        "model": "Power Sword + Storm Shield",
+        "maker": "Chapter Armoury",
+        "cal": "Blade",
+        "kg": 19.2,
+        "side": "squad",
+        "act": "Armour-piercing strikes with a shield in the off hand.",
+        "d": [
+          "The Storm Shield protects the torso and arms while equipped.",
+          "Takes the place of the Bolt Pistol. Close combat only."
+        ]
+      }
+    }
+  }
+]

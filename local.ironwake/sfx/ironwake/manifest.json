@@ -1,0 +1,22 @@
+{
+  "local.ironwake:combatKnifeHit": {
+    "file": "combatKnife.wav",
+    "vol": 0.46
+  },
+  "local.ironwake:chainswordHit": {
+    "file": "chainsword.wav",
+    "vol": 0.39
+  },
+  "local.ironwake:powerSwordHit": {
+    "file": "powerSword.wav",
+    "vol": 0.47
+  },
+  "local.ironwake:thunderHammerHit": {
+    "file": "thunderHammer.wav",
+    "vol": 0.59
+  },
+  "local.ironwake:powerFistHit": {
+    "file": "powerFist.wav",
+    "vol": 0.53
+  }
+}

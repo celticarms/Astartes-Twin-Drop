@@ -1,0 +1,840 @@
+[
+  {
+    "table": "WDEF",
+    "add": {
+      "local.ironwake:boltRifle": {
+        "prop": "local.ironwake:boltRifleModel",
+        "cls": "rifle",
+        "sfx": "battleRifle",
+        "tracer": 16757066,
+        "eff": 27,
+        "range": 39,
+        "dmg": 55,
+        "matDmg": 14,
+        "ap": 5,
+        "acc": 0.66,
+        "modes": [
+          "single",
+          "burst"
+        ],
+        "mode": "burst",
+        "rof": 0.13,
+        "cdSingle": 0.46,
+        "gap": 0.86,
+        "burstN": 2,
+        "autoN": [
+          2,
+          3
+        ],
+        "recoil": 0.19,
+        "recover": 1.45,
+        "supp": 0.105,
+        "suppR": 3,
+        "pen": 2,
+        "prec": 0.045,
+        "mag": 24,
+        "mags": 6,
+        "reload": 2.6
+      },
+      "local.ironwake:boltCarbine": {
+        "prop": "local.ironwake:boltCarbineModel",
+        "cls": "rifle",
+        "sfx": "carbine",
+        "tracer": 16762204,
+        "eff": 17,
+        "range": 29,
+        "dmg": 35,
+        "matDmg": 9,
+        "ap": 2,
+        "acc": 0.61,
+        "modes": [
+          "burst",
+          "auto"
+        ],
+        "mode": "burst",
+        "rof": 0.09,
+        "cdSingle": 0.32,
+        "gap": 0.68,
+        "burstN": 3,
+        "autoN": [
+          5,
+          8
+        ],
+        "recoil": 0.102,
+        "recover": 1.95,
+        "supp": 0.07,
+        "suppR": 2.6,
+        "pen": 1,
+        "prec": 0.025,
+        "mag": 30,
+        "mags": 6,
+        "reload": 2.1
+      },
+      "local.ironwake:marksmanCarbine": {
+        "prop": "local.ironwake:marksmanCarbineModel",
+        "cls": "marksman",
+        "sfx": "dmr",
+        "tracer": 16766337,
+        "eff": 33,
+        "range": 46,
+        "dmg": 72,
+        "matDmg": 21,
+        "ap": 5,
+        "acc": 0.79,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 0.86,
+        "cdSingle": 0.86,
+        "gap": 0.86,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0.34,
+        "recover": 1.31,
+        "supp": 0.11,
+        "suppR": 2.1,
+        "pen": 3,
+        "prec": 0.076,
+        "mag": 12,
+        "mags": 6,
+        "reload": 2.75
+      },
+      "local.ironwake:heavyBolter": {
+        "prop": "local.ironwake:heavyBolterModel",
+        "cls": "mg",
+        "sfx": "hmg",
+        "tracer": 16747315,
+        "eff": 29,
+        "range": 42,
+        "dmg": 65,
+        "matDmg": 17,
+        "ap": 5,
+        "acc": 0.44,
+        "modes": [
+          "burst",
+          "auto"
+        ],
+        "mode": "auto",
+        "rof": 0.118,
+        "cdSingle": 0.43,
+        "gap": 1.15,
+        "burstN": 4,
+        "autoN": [
+          7,
+          11
+        ],
+        "recoil": 0.082,
+        "recover": 1.25,
+        "supp": 0.22,
+        "suppR": 4.9,
+        "pen": 3,
+        "moveK": 0.8,
+        "mag": 72,
+        "mags": 4,
+        "reload": 5.3
+      },
+      "local.ironwake:plasmaIncinerator": {
+        "prop": "local.ironwake:plasmaIncineratorModel",
+        "cls": "rifle",
+        "sfx": "plasma",
+        "energy": true,
+        "tracer": 4640255,
+        "eff": 25,
+        "range": 35,
+        "dmg": 83,
+        "matDmg": 24,
+        "ap": 5,
+        "acc": 0.695,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 0.92,
+        "cdSingle": 0.92,
+        "gap": 0.92,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0.27,
+        "recover": 1.3,
+        "supp": 0.15,
+        "suppR": 2.7,
+        "pen": 2,
+        "prec": 0.035,
+        "mag": 12,
+        "mags": 5,
+        "reload": 3.25,
+        "minRange": 0
+      },
+      "local.ironwake:meltaRifle": {
+        "prop": "local.ironwake:meltaRifleModel",
+        "cls": "rifle",
+        "sfx": "railgun",
+        "energy": true,
+        "tracer": 16740376,
+        "eff": 11,
+        "range": 18,
+        "dmg": 154,
+        "matDmg": 104,
+        "ap": 11,
+        "acc": 0.73,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 1.65,
+        "cdSingle": 1.65,
+        "gap": 1.65,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0.45,
+        "recover": 1.2,
+        "supp": 0.19,
+        "suppR": 2.8,
+        "pen": 2,
+        "prec": 0.01,
+        "mag": 6,
+        "mags": 5,
+        "reload": 3.65
+      },
+      "local.ironwake:bolter": {
+        "prop": "local.ironwake:bolterModel",
+        "cls": "rifle",
+        "sfx": "local.ironwake:bolter",
+        "tracer": 16760672,
+        "eff": 22,
+        "range": 33,
+        "dmg": 55,
+        "matDmg": 27,
+        "ap": 4,
+        "acc": 0.63,
+        "modes": [
+          "single",
+          "burst",
+          "auto"
+        ],
+        "mode": "burst",
+        "rof": 0.115,
+        "cdSingle": 0.39,
+        "gap": 0.82,
+        "burstN": 3,
+        "autoN": [
+          5,
+          7
+        ],
+        "recoil": 0.245,
+        "recover": 1.56,
+        "supp": 0.17,
+        "suppR": 3,
+        "pen": 3,
+        "prec": 0.034,
+        "mag": 30,
+        "mags": 6,
+        "reload": 2.35
+      },
+      "local.ironwake:boltPistol": {
+        "prop": "local.ironwake:boltPistolModel",
+        "cls": "pistol",
+        "sfx": "pistol",
+        "tracer": 16756034,
+        "eff": 14,
+        "range": 22,
+        "dmg": 39,
+        "matDmg": 13,
+        "ap": 2,
+        "acc": 0.66,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 0.315,
+        "cdSingle": 0.315,
+        "gap": 0.315,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0.13,
+        "recover": 2.35,
+        "supp": 0.066,
+        "suppR": 2.1,
+        "pen": 1,
+        "prec": 0.028,
+        "mag": 12,
+        "mags": 7,
+        "reload": 1.55
+      },
+      "local.ironwake:stormBolter": {
+        "prop": "local.ironwake:stormBolterModel",
+        "cls": "mg",
+        "sfx": "hmg",
+        "tracer": 16750392,
+        "eff": 18,
+        "range": 29,
+        "dmg": 45,
+        "matDmg": 13,
+        "ap": 4,
+        "acc": 0.51,
+        "modes": [
+          "burst",
+          "auto"
+        ],
+        "mode": "burst",
+        "rof": 0.078,
+        "cdSingle": 0.35,
+        "gap": 0.81,
+        "burstN": 4,
+        "autoN": [
+          6,
+          9
+        ],
+        "recoil": 0.117,
+        "recover": 1.65,
+        "supp": 0.18,
+        "suppR": 3.4,
+        "pen": 2,
+        "mag": 40,
+        "mags": 5,
+        "reload": 3.2
+      },
+      "local.ironwake:plasmaGun": {
+        "prop": "local.ironwake:plasmaGunModel",
+        "cls": "energy",
+        "sfx": "plasma",
+        "energy": true,
+        "minRange": 0,
+        "tracer": 4640255,
+        "eff": 23,
+        "range": 32,
+        "dmg": 58,
+        "matDmg": 27,
+        "ap": 5,
+        "acc": 0.67,
+        "modes": [
+          "single",
+          "burst"
+        ],
+        "mode": "single",
+        "rof": 0.26,
+        "cdSingle": 0.66,
+        "gap": 1.13,
+        "burstN": 2,
+        "autoN": [
+          2,
+          2
+        ],
+        "recoil": 0.2,
+        "recover": 1.55,
+        "supp": 0.15,
+        "suppR": 3,
+        "pen": 1,
+        "mag": 16,
+        "mags": 5,
+        "reload": 3
+      },
+      "local.ironwake:plasmaCannon": {
+        "prop": "local.ironwake:plasmaCannonModel",
+        "cls": "energy",
+        "sfx": "plasma",
+        "energy": true,
+        "minRange": 0,
+        "tracer": 4640255,
+        "eff": 30,
+        "range": 42,
+        "dmg": 113,
+        "matDmg": 64,
+        "ap": 9,
+        "acc": 0.67,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 1.55,
+        "cdSingle": 1.55,
+        "gap": 1.55,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0.2,
+        "recover": 1.55,
+        "supp": 0.15,
+        "suppR": 3,
+        "pen": 1,
+        "mag": 6,
+        "mags": 4,
+        "reload": 4.6
+      },
+      "local.ironwake:pyreblaster": {
+        "prop": "local.ironwake:pyreblasterModel",
+        "cls": "flamer",
+        "sfx": "flamer",
+        "tracer": 0,
+        "eff": 10,
+        "range": 13,
+        "minRange": 0,
+        "dmg": 10,
+        "matDmg": 8,
+        "ap": 2,
+        "acc": 0.95,
+        "modes": [
+          "auto"
+        ],
+        "mode": "auto",
+        "rof": 0.12,
+        "cdSingle": 0.12,
+        "gap": 0.44,
+        "burstN": 8,
+        "autoN": [
+          7,
+          11
+        ],
+        "recoil": 0.02,
+        "recover": 3,
+        "supp": 0.31,
+        "suppR": 3.5,
+        "pen": 0,
+        "mag": 60,
+        "mags": 3,
+        "reload": 4.1
+      },
+      "local.ironwake:heavyFlamer": {
+        "prop": "local.ironwake:heavyFlamerModel",
+        "cls": "flamer",
+        "sfx": "flamer",
+        "tracer": 0,
+        "eff": 12,
+        "range": 15,
+        "minRange": 0,
+        "dmg": 13,
+        "matDmg": 11,
+        "ap": 3,
+        "acc": 0.95,
+        "modes": [
+          "auto"
+        ],
+        "mode": "auto",
+        "rof": 0.12,
+        "cdSingle": 0.12,
+        "gap": 0.44,
+        "burstN": 8,
+        "autoN": [
+          7,
+          11
+        ],
+        "recoil": 0.02,
+        "recover": 3,
+        "supp": 0.31,
+        "suppR": 3.5,
+        "pen": 0,
+        "mag": 85,
+        "mags": 2,
+        "reload": 5.5,
+        "moveK": 0.73
+      },
+      "local.ironwake:lascannon": {
+        "prop": "local.ironwake:lascannonModel",
+        "cls": "marksman",
+        "sfx": "railgun",
+        "energy": true,
+        "eff": 44,
+        "range": 57,
+        "minRange": 0,
+        "dmg": 162,
+        "matDmg": 115,
+        "ap": 17,
+        "acc": 0.86,
+        "prec": 0.09,
+        "modes": [
+          "single"
+        ],
+        "mode": "single",
+        "rof": 2.4,
+        "cdSingle": 2.4,
+        "gap": 2.4,
+        "burstN": 1,
+        "autoN": [
+          1,
+          1
+        ],
+        "recoil": 0.38,
+        "recover": 1.2,
+        "supp": 0.3,
+        "suppR": 3,
+        "pen": 5,
+        "tracer": 16733760,
+        "mag": 5,
+        "mags": 4,
+        "reload": 4.5
+      }
+    }
+  },
+  {
+    "table": "WEAPONS",
+    "patch": {
+      "local.ironwake:plasmaIncinerator": {
+        "special": "plasma",
+        "w2": true,
+        "speed": 44,
+        "splash": [
+          0.3373493975903614,
+          1.85
+        ],
+        "splashDmg": 28,
+        "heat": 0.36,
+        "coolRate": 0.32,
+        "ventTo": 0.25
+      },
+      "local.ironwake:plasmaGun": {
+        "special": "plasma",
+        "w2": true,
+        "speed": 36,
+        "splash": [
+          0.3448275862068966,
+          1.55
+        ],
+        "splashDmg": 20,
+        "heat": 0.27,
+        "coolRate": 0.32,
+        "ventTo": 0.25
+      },
+      "local.ironwake:plasmaCannon": {
+        "special": "plasma",
+        "w2": true,
+        "speed": 36,
+        "splash": [
+          0.46017699115044247,
+          3.55
+        ],
+        "splashDmg": 52,
+        "heat": 0.61,
+        "coolRate": 0.32,
+        "ventTo": 0.25,
+        "noMoveFire": true
+      },
+      "local.ironwake:pyreblaster": {
+        "special": "flame",
+        "w2": true,
+        "cone": 0.27,
+        "burn": 4,
+        "burnDps": 10
+      },
+      "local.ironwake:heavyFlamer": {
+        "special": "flame",
+        "w2": true,
+        "cone": 0.34,
+        "burn": 5,
+        "burnDps": 13
+      },
+      "local.ironwake:lascannon": {
+        "special": "rail",
+        "w2": true,
+        "noMoveFire": true,
+        "charge": 0.69,
+        "pierce": 3,
+        "walls": 2
+      }
+    }
+  },
+  {
+    "table": "GUNS",
+    "add": {
+      "local.ironwake:boltRifle": {
+        "cost": 16,
+        "roles": [
+          "leader",
+          "rifleman",
+          "engineer"
+        ]
+      },
+      "local.ironwake:boltCarbine": {
+        "cost": 12,
+        "roles": [
+          "medic",
+          "engineer",
+          "recon",
+          "leader",
+          "rifleman"
+        ]
+      },
+      "local.ironwake:marksmanCarbine": {
+        "cost": 19,
+        "roles": [
+          "recon",
+          "leader"
+        ]
+      },
+      "local.ironwake:heavyBolter": {
+        "cost": 26,
+        "roles": [
+          "gunner"
+        ]
+      },
+      "local.ironwake:plasmaIncinerator": {
+        "cost": 28,
+        "roles": [
+          "rifleman",
+          "gunner",
+          "leader"
+        ]
+      },
+      "local.ironwake:meltaRifle": {
+        "cost": 30,
+        "roles": [
+          "engineer",
+          "gunner"
+        ]
+      },
+      "local.ironwake:bolter": {
+        "cost": 14,
+        "roles": [
+          "leader",
+          "rifleman",
+          "medic",
+          "engineer",
+          "recon"
+        ]
+      },
+      "local.ironwake:stormBolter": {
+        "cost": 23,
+        "roles": [
+          "leader",
+          "gunner",
+          "rifleman"
+        ]
+      },
+      "local.ironwake:plasmaGun": {
+        "cost": 25,
+        "roles": [
+          "leader",
+          "engineer",
+          "rifleman"
+        ]
+      },
+      "local.ironwake:plasmaCannon": {
+        "cost": 36,
+        "roles": [
+          "gunner"
+        ]
+      },
+      "local.ironwake:pyreblaster": {
+        "cost": 19,
+        "roles": [
+          "engineer",
+          "rifleman"
+        ]
+      },
+      "local.ironwake:heavyFlamer": {
+        "cost": 27,
+        "roles": [
+          "engineer",
+          "gunner"
+        ]
+      },
+      "local.ironwake:lascannon": {
+        "cost": 39,
+        "roles": [
+          "gunner"
+        ]
+      }
+    }
+  },
+  {
+    "table": "WINFO",
+    "add": {
+      "local.ironwake:boltRifle": {
+        "cls": "Battle rifle",
+        "model": "Bolt Rifle",
+        "maker": "Chapter Armoury",
+        "cal": "Bolt",
+        "kg": 8.1,
+        "side": "squad",
+        "act": "single / burst",
+        "d": [
+          "An all-rounder for the front rank. Penetration adds 55 base damage inside living targets with mod code enabled.",
+          "Use aimed shots at range or two-round bursts against advancing infantry."
+        ]
+      },
+      "local.ironwake:boltCarbine": {
+        "cls": "Compact rifle",
+        "model": "Bolt Carbine",
+        "maker": "Chapter Armoury",
+        "cal": "Bolt",
+        "kg": 5.7,
+        "side": "squad",
+        "act": "burst / auto",
+        "d": [
+          "A compact weapon for fighting around buildings. Penetration adds 45 base damage inside living targets with mod code enabled.",
+          "Short bursts conserve ammunition. Switch to automatic fire in close quarters."
+        ]
+      },
+      "local.ironwake:marksmanCarbine": {
+        "cls": "Precision rifle",
+        "model": "Marksman Bolt Carbine",
+        "maker": "Chapter Armoury",
+        "cal": "Bolt",
+        "kg": 7.8,
+        "side": "squad",
+        "act": "single",
+        "d": [
+          "A magnified optic rewards a steady position. Penetration adds 55 base damage inside living targets with mod code enabled.",
+          "High first-shot accuracy, limited magazine and no automatic fire."
+        ]
+      },
+      "local.ironwake:heavyBolter": {
+        "cls": "Squad support",
+        "model": "Heavy Bolter",
+        "maker": "Chapter Armoury",
+        "cal": "Heavy bolt",
+        "kg": 21,
+        "side": "squad",
+        "act": "burst / auto",
+        "d": [
+          "Sustained fire suppresses groups of infantry. Penetration adds 85 base damage inside living targets with mod code enabled.",
+          "The ammunition drum takes time to change. Cover the gunner during reloads."
+        ]
+      },
+      "local.ironwake:plasmaIncinerator": {
+        "cls": "Plasma rifle",
+        "model": "Plasma Incinerator",
+        "maker": "Chapter Armoury",
+        "cal": "Plasma cell",
+        "kg": 10.5,
+        "side": "squad",
+        "act": "single",
+        "d": [
+          "Pierces heavy infantry armour at medium range.",
+          "Fire deliberate single shots to stretch the cell supply."
+        ]
+      },
+      "local.ironwake:meltaRifle": {
+        "cls": "Breach weapon",
+        "model": "Melta Rifle",
+        "maker": "Chapter Armoury",
+        "cal": "Thermal cell",
+        "kg": 12.2,
+        "side": "squad",
+        "act": "single",
+        "d": [
+          "A short-range thermal shot for hard targets.",
+          "Approach under cover. The six-shot cell runs out quickly."
+        ]
+      },
+      "local.ironwake:bolter": {
+        "cls": "Boltgun",
+        "model": "Bolter",
+        "maker": "Chapter Armoury",
+        "cal": ".75 mass-reactive bolt",
+        "kg": 7,
+        "side": "squad",
+        "act": "single / burst / auto",
+        "d": [
+          "Rocket-assisted bolts detonate inside the target after penetration. Penetration adds 55 base damage inside living targets with mod code enabled.",
+          "Single shots, three-round bursts or full auto. Brace for heavy recoil."
+        ]
+      },
+      "local.ironwake:boltPistol": {
+        "cls": "Sidearm",
+        "model": "Bolt Pistol",
+        "maker": "Chapter Armoury",
+        "cal": "Bolt",
+        "kg": 3.5,
+        "side": "squad",
+        "act": "single",
+        "d": [
+          "Issued alongside every Marine melee weapon. Penetration adds 45 base damage inside living targets with mod code enabled.",
+          "Fires single shots even within striking distance."
+        ]
+      },
+      "local.ironwake:stormBolter": {
+        "cls": "Twin boltgun",
+        "model": "Storm Bolter",
+        "maker": "Chapter Armoury",
+        "cal": "Bolt",
+        "kg": 11.4,
+        "side": "squad",
+        "act": "burst / auto",
+        "d": [
+          "Twin barrels put a dense burst into a doorway. Penetration adds 55 base damage inside living targets with mod code enabled.",
+          "Automatic fire drains the box magazine quickly."
+        ]
+      },
+      "local.ironwake:plasmaGun": {
+        "cls": "Plasma rifle",
+        "model": "Plasma Gun",
+        "maker": "Chapter Armoury",
+        "cal": "Plasma cell",
+        "kg": 9.8,
+        "side": "squad",
+        "act": "single / burst",
+        "d": [
+          "Rapid plasma shots for armoured infantry.",
+          "Pairs build heat. Leave room around the target for splash."
+        ]
+      },
+      "local.ironwake:plasmaCannon": {
+        "cls": "Heavy plasma",
+        "model": "Plasma Cannon",
+        "maker": "Chapter Armoury",
+        "cal": "Heavy plasma cell",
+        "kg": 24,
+        "side": "squad",
+        "act": "single",
+        "d": [
+          "A heavy plasma bolt bursts among clustered targets.",
+          "Stop to fire. Let the coils cool between shots."
+        ]
+      },
+      "local.ironwake:pyreblaster": {
+        "cls": "Flamer",
+        "model": "Pyreblaster",
+        "maker": "Chapter Armoury",
+        "cal": "Promethium",
+        "kg": 10,
+        "side": "squad",
+        "act": "auto",
+        "d": [
+          "A short cone of flame catches several targets at once.",
+          "Keep the lane clear. Burning fuel can linger on the ground."
+        ]
+      },
+      "local.ironwake:heavyFlamer": {
+        "cls": "Heavy flamer",
+        "model": "Heavy Flamer",
+        "maker": "Chapter Armoury",
+        "cal": "Promethium",
+        "kg": 18,
+        "side": "squad",
+        "act": "auto",
+        "d": [
+          "A wide jet of burning promethium clears crowded approaches.",
+          "A larger tank extends each sweep but takes longer to change."
+        ]
+      },
+      "local.ironwake:lascannon": {
+        "cls": "Heavy laser",
+        "model": "Lascannon",
+        "maker": "Chapter Armoury",
+        "cal": "Power pack",
+        "kg": 27,
+        "side": "squad",
+        "act": "single",
+        "d": [
+          "A charged beam for long-range anti-armour fire.",
+          "Stop and clear the firing lane before taking the shot."
+        ]
+      }
+    }
+  }
+]
