@@ -27,7 +27,7 @@ const aboard=(g,u)=>u&&!u.dead&&u.extracted&&!u.away&&!u.mounted&&!u.boarded&&!u
   !u.downed&&!u.inCraft&&!g.medbay?.includes(u)&&!g.returnQueue?.includes(u)
 const busy=g=>g.visit||g.__pods?.pick||g.__pods?.falling?.length||g.campaign?.encounter||
   g.ship?.mission?.kind==='insert'||g.squad.some(u=>!u.dead&&(!u.extracted||u.inbound||u.mounted||u.inCraft))
-export function refit(g,key,id,chosen){
+export function refit(g,key,id,chosen,joint){
   const c=g.campaign,t=teamOf(g,id),old=c?.[key]?.find(r=>r.team===id)
   if(!t||!Array.isArray(c[key]))return 'Select a squad aboard ship.'
   if(busy(g))return 'Finish the mission and recover your Marines first.'
@@ -42,6 +42,8 @@ export function refit(g,key,id,chosen){
   }else{
     if(old||!Array.isArray(chosen)||chosen.length!==5||new Set(chosen).size!==5||
         !chosen.every(uid=>t.ids.includes(uid)))return 'Choose five different Marines from this squad.'
+    if(joint&&chosen.some(uid=>!joint.marine(g.squad.find(u=>u.id===uid))))
+      return 'Only Space Marines can wear Indomitus armour.'
     c[key].push({team:id,original:t.ids.slice()})
     t.ids=chosen.slice()
   }
@@ -63,16 +65,17 @@ export function berths(units,seats,heavy){
   return count+left
 }
 
-export function terminators(api,boot,sizes){
+export function terminators(api,boot,sizes,joint){
   const key=api.registerCampaignField('indomitus',()=>[])
   if(!boot?.a0W?.podSpots||!boot?.YP?.[api.id+':indomitus']||!boot.qC||!boot.e){
     api.warn('Indomitus refit unavailable on this game build.')
     return
   }
   let game
-  const armoury=wargear(api,boot)
+  const armoury=wargear(api,boot,joint)
+  const eligible=u=>!!u&&(!joint||joint.marine(u))
   const ids=new Set()
-  const wearing=u=>ids.has(u?.id)&&game?.squad?.includes(u)
+  const wearing=u=>ids.has(u?.id)&&game?.squad?.includes(u)&&eligible(u)
   const isHeavy=(g,id)=>g.campaign[key]?.some(r=>r.team===id)
   const flights=c=>{
     if(!ids.size||game?.campaign!==c)return []
@@ -90,6 +93,19 @@ export function terminators(api,boot,sizes){
     if(c[key].some(rec=>!teamOf(g,rec.team)))c[key]=c[key].filter(rec=>!!teamOf(g,rec.team))
     for(const rec of c[key]){
       const team=teamOf(g,rec.team)
+      if(joint){
+        // The native team editor can move a Guard recruit into a refitted
+        // squad. Keep their gear, identity and roster spot intact.
+        const mixed=team.ids.filter(uid=>{
+          const u=g.squad.find(v=>v.id===uid)
+          return u&&!eligible(u)
+        })
+        if(mixed.length){
+          team.ids=team.ids.filter(uid=>!mixed.includes(uid))
+          for(const uid of mixed)g.party.delete(uid)
+          g.alert?.('Terminator squads take Marines only. Guard members remain in reserve.','info',4)
+        }
+      }
       if(team.ids.length>5){
         for(const uid of team.ids.splice(5))g.party.delete(uid)
         g.alert?.('Indomitus squad full. Extra Marines remain in reserve.','info',4)
@@ -103,13 +119,13 @@ export function terminators(api,boot,sizes){
     if(!t||busy(g))return 'Complete the current mission first.'
     for(const [uid,k] of Object.entries(changes)){
       const u=g.squad.find(v=>String(v.id)===uid)
-      if(!aboard(g,u)||!t.ids.includes(u.id)||Array.isArray(chosen)&&!chosen.includes(u.id)||!allowed(g.campaign,k,u))
+      if(!eligible(u)||!aboard(g,u)||!t.ids.includes(u.id)||Array.isArray(chosen)&&!chosen.includes(u.id)||!allowed(g.campaign,k,u))
         return 'Invalid armoury selection.'
     }
     if(chosen==='gear'){
       if(!isHeavy(g,id)||!t.ids.every(uid=>aboard(g,g.squad.find(u=>u.id===uid))))return 'Squad unavailable.'
     }else{
-      const reason=refit(g,key,id,chosen)
+      const reason=refit(g,key,id,chosen,joint)
       if(reason)return reason
     }
     if(chosen)armoury.store(g,changes)
@@ -203,11 +219,11 @@ export function terminators(api,boot,sizes){
   }
   api.registerSystem({name:'indomitus',init:attach,siteLoaded:attach,every:.1,update(g){sync(g);checkSeats(g)}})
   const system={wearing,cabin,intercept,armoury}
-  if(typeof document!=='undefined')refitMenu(()=>game,isHeavy,convert,system)
+  if(typeof document!=='undefined')refitMenu(()=>game,isHeavy,convert,system,eligible,joint)
   return system
 }
 
-function refitMenu(current,isHeavy,convert,system){
+function refitMenu(current,isHeavy,convert,system,eligible,joint){
   const css=document.createElement('style')
   css.textContent=`
     .iw-refit{display:flex;align-items:center;gap:8px;margin:6px 0;color:#e6d4ac}
@@ -237,11 +253,12 @@ function refitMenu(current,isHeavy,convert,system){
     const pick=s=>dlg.querySelector(s)
     pick('h2').textContent=t.name+'  /  '+(deathwing?'Deathwing • Indomitus':'Indomitus')
     pick('p').textContent=revert?'Change weapons or restore Mk X armour. Restoring Mk X returns the earlier weapons and recalls available squadmates from reserve.':
-      'Choose five Marines. Each uses two spaces and teleports on orbital drop. The ship stores their Mk X weapons until they switch back. Other Marines remain in reserve.'
+      'Choose five Marines. Each uses two spaces and teleports on orbital drop. The ship stores their Mk X weapons until they switch back. Other squadmates remain in reserve.'
+    if(joint&&!revert)pick('p').textContent+=' Guard members return to the squad when you restore Mk X if they are still available.'
     const rows=[]
     for(const id of t.ids){
       const u=g.squad.find(a=>a.id===id)
-      if(!u||u.dead)continue
+      if(!eligible(u)||u.dead)continue
       const label=document.createElement('label'),box=document.createElement('input'),role=document.createElement('small')
       box.type='checkbox'
       box.checked=revert||rows.length<5

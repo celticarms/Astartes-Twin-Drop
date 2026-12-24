@@ -52,7 +52,7 @@ export function helmet(ctx,art,choice,heavy,medic,wide=false){
   return wing?'Deathwing':heavy?'Indomitus':white?'Apothecary':'Mk X'
 }
 
-export function portraits(api,art,pool,terms,choiceFor){
+export function portraits(api,art,pool,terms,choiceFor,joint){
   const style=document.createElement('style')
   style.textContent=`
   .dz-art:has(>canvas[data-iw-head])>.dz-art__i{display:none!important}
@@ -87,6 +87,7 @@ export function portraits(api,art,pool,terms,choiceFor){
     const key=choice.name+'/'+!!heavy+'/'+!!medic+'/'+wide
     if(canvas.dataset.iwKey===key&&canvas.width===(canvas.dataset.iwRender?(wide?384:256):(wide?36:24)))return
     delete canvas.dataset.iwRender
+    const identity=canvas.dataset.portrait
     const type=helmet(canvas.getContext('2d'),art,choice,heavy,medic,wide)
     canvas.dataset.iwHead=type
     canvas.dataset.iwKey=key
@@ -94,7 +95,7 @@ export function portraits(api,art,pool,terms,choiceFor){
     const role=heavy?'indomitus':medic?'apothecary':'plate'
     portrait(choice.name,role).then(image=>{
       // Switching chapter or toggling a refit can race image decoding.
-      if(!image||canvas.dataset.iwKey!==key)return
+      if(!image||canvas.dataset.iwKey!==key||canvas.dataset.portrait!==identity)return
       const width=wide?384:256
       canvas.width=width
       canvas.height=256
@@ -109,12 +110,13 @@ export function portraits(api,art,pool,terms,choiceFor){
     scheduled=false
     const choice=choiceFor(g)
     if(!choice)return
-    const members=new Map((g?.squad||[]).filter(u=>!u.civilian&&!u.isVehicle).map(u=>[String(u.id),u]))
+    const members=new Map((g?.squad||[]).filter(u=>!u.civilian&&!u.isVehicle&&(!joint||joint.marine(u))).map(u=>[String(u.id),u]))
     const taken=new Set()
     for(const el of document.querySelectorAll(selector)){
       const value=el.dataset.portrait||''
       const candidate=value.startsWith('c:')&&el.closest('.m-crew')
       if(candidate){
+        if(joint)continue
         const [,name,role]=value.split(':')
         const next=brotherName(pool,name,role,taken)
         taken.add(next)

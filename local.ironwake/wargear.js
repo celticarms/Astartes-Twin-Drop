@@ -50,7 +50,7 @@ export function cyclone(u,t,g,record){
     for(let i=0;i<2&&v.alive;i++)v.damage(damage,u,g,{zone:'torso',ap:krak?15:2,blast:true})
   }
 }
-export function wargear(api,boot){
+export function wargear(api,boot,joint){
   const ns=api.id+':',proto=boot.hM.prototype,old=proto.stepShoot
   const applied=new WeakMap(),racks=new WeakMap()
   const field=api.registerCampaignField('wargear',()=>({}))
@@ -64,7 +64,7 @@ export function wargear(api,boot){
     const locker=g.campaign[field]
     for(const [uid,kit] of Object.entries(changes)){
       const u=g.squad.find(v=>String(v.id)===uid)
-      if(!u||u.dead)continue
+      if(!u||u.dead||joint&&!joint.marine(u))continue
       const saved=locker[uid]
       locker[uid]={original:saved?.original||u.weaponKey,mode:saved?.mode||u.fireMode,kit,cool:0}
       equip(u,kits[kit][1]?ns+kits[kit][1]:locker[uid].original)
@@ -75,6 +75,7 @@ export function wargear(api,boot){
     const locker=g.campaign?.[field]
     if(!locker)return
     for(const u of g.squad||[]){
+      if(joint&&!joint.marine(u))continue
       const heavy=wearing(u)
       if(heavy&&!locker[u.id]&&!u.dead)store(g,{[u.id]:u.role==='leader'?'sword':'fist'})
       const rec=locker[u.id]

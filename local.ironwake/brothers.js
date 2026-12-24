@@ -12,7 +12,7 @@ export function brotherName(pool,source,role,used=new Set()){
   return pool.first[0]+' '+pool.last[0]+' '+(used.size+1)
 }
 
-export function brothers(api,pool){
+export function brothers(api,pool,joint){
   const field=api.registerCampaignField('brothers',()=>false)
   const installed=new WeakSet()
   const voice=u=>{
@@ -32,22 +32,30 @@ export function brothers(api,pool){
     if(!c[field]){
       const taken=new Set(g.squad.map(u=>u.name))
       for(const u of g.squad){
-        if(u.civilian||u.isVehicle||u.dead||!stock.test(u.name))continue
+        if(u.civilian||u.isVehicle||u.dead||joint&&!joint.marine(u)||!stock.test(u.name))continue
         u.name=brotherName(pool,u.name,u.role,taken)
         taken.add(u.name)
       }
       c[field]=true
     }
-    for(const u of g.squad)if(!u.isVehicle&&!u.civilian)voice(u)
+    for(const u of g.squad)if(!u.isVehicle&&!u.civilian&&(!joint||joint.marine(u)))voice(u)
     if(!g.addRecruit||installed.has(g))return
     installed.add(g)
     const add=g.addRecruit
     g.addRecruit=function(options){
       if(!options||options.civilian||options.isVehicle)return add.apply(this,arguments)
+      if(joint&&!joint.recruit(options))return add.apply(this,arguments)
       const used=new Set(this.squad.map(u=>u.name))
       const name=brotherName(pool,options.name||c.seed+':'+this.squad.length,options.role,used)
-      const unit=add.call(this,{...options,name,sex:'m',female:false})
-      if(unit)voice(unit)
+      const spec={...options,name,sex:'m',female:false}
+      if(joint){
+        spec.ironwake=true
+        const gun=api.id+':'+(options.role==='gunner'?'heavyBolter':'bolter')
+        const standard=joint.standard?.(options)??!spec.weapon?.includes(':')
+        if(standard&&api.getTable('WEAPONS')?.[gun])spec.weapon=gun
+      }
+      const unit=add.call(this,spec)
+      if(unit&&(!joint||joint.marine(unit)))voice(unit)
       return unit
     }
   }
@@ -70,13 +78,13 @@ export function thicken(array,index,k){
   const i=index*16
   for(const j of [0,1,2,8,9,10])array[i+j]*=k
 }
-export function armouredArms(boot,terms){
+export function armouredArms(boot,terms,joint){
   const proto=boot?.a0y?.ArmRig?.prototype,pose=proto?.poseOne
   if(!pose)return
   proto.poseOne=function(u,upper){
     const start=this.n
     const res=pose.apply(this,arguments)
-    if(!u.civilian&&(u.look?.kind==='dropnaut'||u.look?.garb?.startsWith('local.ironwake:opponent_'))){
+    if(!u.civilian&&((u.look?.kind==='dropnaut'&&(!joint||joint.marine(u)))||u.look?.garb?.startsWith('local.ironwake:opponent_'))){
       const heavy=terms?.wearing(u)||u.body?.indomitus
       for(let i=start;i<this.n;i++){
         thicken(this.im.instanceMatrix.array,i,heavy?1.65:1.33)

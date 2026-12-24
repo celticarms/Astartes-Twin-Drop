@@ -182,7 +182,7 @@ function chapterMenu({groups,schemes:palettes},initial,key,changed) {
   }
   window.addEventListener('pagehide',transfer)
 }
-export function install(pods, models, terms) {
+export function install(pods, models, terms, joint) {
   if (!pods || installed.has(pods)) return
   const {spawnPod, deliver, drop, land, visitPod, visitUpdate} = pods
   if (![spawnPod, deliver, drop, pods.land].every(f => typeof f === 'function')) return
@@ -193,7 +193,7 @@ export function install(pods, models, terms) {
     // One synchronous launch loop, with delay zero for its first rider.
     // Do not merge separate orders, test shells or militia reinforcements.
     const last = batches.get(game)
-    const marine = unit && game.squad?.includes(unit)
+    const marine = unit && game.squad?.includes(unit) && (!joint||joint.marine(unit))
     if(marine&&terms?.intercept(game,unit,x,z))return
     if (marine && delay > 0 && last && game.__pods?.falling.at(-1) === last &&
         last.units.length < 5 && !last.units.includes(unit)) {
@@ -236,7 +236,8 @@ export function install(pods, models, terms) {
     if (models && shared.has(pod)) models.open(pod)
     return result
   }
-  if (models && visitPod && visitUpdate) {
+  // Visitor pods have no squad ID to distinguish an allied passenger.
+  if (!joint && models && visitPod && visitUpdate) {
     pods.visitPod = function(game,...args) {
       visitPod.call(this,game,...args)
       models.flight(game.__pods.falling.at(-1))
@@ -369,12 +370,13 @@ export function medicUniform(api,boot){
   }
 }
 
-export function sizeMarines(api,range,scale,profile) {
+export function sizeMarines(api,range,scale,profile,joint) {
   const prefix=api.id+':opponent_'
   let dress,terms,pattern,heavyPlate,finish,pose
   const previous=new WeakMap()
   const guard={baseHp:profile.baseHp,zones:{...profile.zones,torso:28,arm:21}}
   function size(u,player=false) {
+    if(player&&joint&&!joint.marine(u))return
     const {look}=u
     if(!look || (player?look.kind!=='dropnaut':!look.garb?.startsWith(prefix))) return
     const heavy=player&&terms?.wearing(u)
@@ -573,7 +575,18 @@ export function oppositionPatches(ns,data,spec,base,side,op='add') {
   return Object.entries(rows).map(([table,values])=>({table,[op]:values}))
 }
 
+// Optional dependencies order data, but do not imply consent to run code.
+// The Guard owner supplies the campaign-scoped identity and hire functions.
+export function jointMuster(api){
+  let joint
+  if(api.mods?.has('local.imperialguard'))api.emit('local.imperialguard:joint',value=>{
+    if(value?.v===1&&['marine','muster','recruit'].every(k=>typeof value[k]==='function'))joint=value
+  })
+  return joint
+}
+
 export default async function setup(api) {
+  const joint=jointMuster(api)
   const data=await (await fetch(api.url+'chapters.json')).json()
   const spec=await (await fetch(api.url+'opposition.json')).json()
   const draftKey=api.id+':launch'
@@ -597,7 +610,7 @@ export default async function setup(api) {
   const chapter=api.registerCampaignField('chapter',(_campaign,meta)=>meta?initial:chosen)
   const baseArmor=api.getTable('OUTFITS')[api.id+':plate']
   const heights=await (await fetch(api.url+'scale.json')).json()
-  const sizes=sizeMarines(api,heights.primaris,baseArmor.scale,spec.marine)
+  const sizes=sizeMarines(api,heights.primaris,baseArmor.scale,spec.marine,joint)
   // Register stable IDs before galaxy generation and save validation.
   // On restore the save supplies the actual allegiance before site loading.
   function configureEnemies(side,op){
@@ -613,15 +626,15 @@ export default async function setup(api) {
     for(const entry of globalThis.performance?.getEntriesByType?.('resource')||[]) urls.push(entry.name)
   } catch {}
   const three = urls.find(x=>x?.startsWith(base) && /\/three-[\w-]+\.js$/.test(x))
-  const boot=urls.find(x=>x?.startsWith(base) && /\/boot-[\w-]+\.js$/.test(x))
-  let T,library,paint,buildBody,native,attachVehicleCard,active=false
+  const boot=urls.find(x=>x?.startsWith(base) && /\/boot-[\w-]+\.js(?:\?.*)?$/.test(x))
+  let T,library,paint,buildBody,native,attachVehicleCard,specialFile,active=false
   try { T=await import(three || base+'three-DNGhLaq4.js') }
   catch (err) { api.warn('Using stock pod art: '+err.message) }
   try {
-    const moduleUrl=boot||base+'boot-edMHXMsK.js'
-    const game=await import(moduleUrl)
-    const {bridge}=await import(api.url+'build.js')
-    native=bridge(moduleUrl,game)
+    const {engine}=await import(api.url+'build.js')
+    const {game,native:bindings,special}=await engine(base,boot)
+    native=bindings
+    specialFile=special
     if(native)buildBody=native.e
     else api.warn('Native Marine guard uniform fallback is unavailable on this build')
     library=Object.values(game).find(x=>x?.PLAYER_LIVERY && typeof x.playerLivery==='function')
@@ -635,25 +648,25 @@ export default async function setup(api) {
   const {installMelee}=await import(api.url+'melee.js')
   const {installBolts}=await import(api.url+'bolts.js')
   installBolts(api)
-  installMelee(api,native)
-  const specialFile=boot?.endsWith('C3iwc6_q.js')?'weapons-special-CnjYrckH.js':
-    boot?.endsWith('Bz8EROwG.js')?'weapons-special-BPsmW5kO.js':'weapons-special-DVTetVWt.js'
-  const specials=native&&await import(base+specialFile).catch(()=>null)
+  installMelee(api,native,joint)
+  const specials=native&&specialFile&&await import(base+specialFile).catch(()=>null)
+  if(native&&typeof specials?.launch!=='function')api.warn('Aircraft plasma launcher unavailable on this build')
   installPlasma(api,native)
   const {installHangar,wingSystem}=await import(api.url+'hangar.js')
   const {bikeBay}=await import(api.url+'bike-bay.js')
   const {pattern,terminators}=await import(api.url+'indomitus.js')
-  const terms=terminators(api,native,sizes)
+  const terms=terminators(api,native,sizes,joint)
   const {postures}=await import(api.url+'posture.js')
   sizes.setPose(postures(native))
-  const {brothers,armouredArms}=await import(api.url+'brothers.js')
+  const {brothers,brotherName,armouredArms}=await import(api.url+'brothers.js')
   const {portraits}=await import(api.url+'portraits.js')
   const pool=await (await fetch(api.url+'high-gothic.json')).json()
   const helmets=await (await fetch(api.url+'helmets.json')).json()
-  const men=brothers(api,pool)
+  const men=brothers(api,pool,joint)
   const {installVox}=await import(api.url+'vox.js')
-  installVox(native?.audio,api)
-  armouredArms(native,terms)
+  // Male speech buffers are shared with human units on this build.
+  if(!joint)installVox(native?.audio,api)
+  armouredArms(native,terms,joint)
   const mounts=await fetch(api.url+'mounts.json').then(r=>r.json()).catch(()=>null)
   let armour
   if(native&&T)try{
@@ -661,7 +674,11 @@ export default async function setup(api) {
     const honours=await (await fetch(api.url+'honours.json')).json()
     armour=forge(T,native,api,await (await fetch(api.url+'ceramite.json')).json(),honours,data)
   }catch(err){api.warn('Using native equipment models: '+err.message)}
-  heads=portraits(api,helmets,pool,terms,g=>preview||resolveChoice(g?.campaign?.[chapter]||chosen))
+  heads=portraits(api,helmets,pool,terms,g=>preview||resolveChoice(g?.campaign?.[chapter]||chosen),joint)
+  if(joint){
+    joint.previewMarine=(cv,role,g)=>heads.paint(cv,resolveChoice(g.campaign[chapter]),false,role==='medic',true)
+    joint.marineName=(name,role,g)=>brotherName(pool,name,role,new Set(g.squad.map(u=>u.name)))
+  }
   if(terms)terms.heads=heads
   sizes.setTerms(terms,heights.gravisAndTerminator,spec.indomitus)
   const {transporter}=await import(api.url+'transporter.js')
@@ -732,7 +749,7 @@ export default async function setup(api) {
   function attach(game) {
     if(game?.ui)attachVehicleCard?.(game)
     const sys = globalThis.__sys
-    install(sys?.get?.('assaultpods') || sys?.assaultpods,T?models:null,terms)
+    install(sys?.get?.('assaultpods') || sys?.assaultpods,T?models:null,terms,joint)
     applyPaint()
   }
   function init(game) {
@@ -740,11 +757,17 @@ export default async function setup(api) {
     men.init(game)
     const c = game.campaign
     if (!c || c[field] || !game.squad?.length || !game.addRecruit) return
+    if(joint&&!joint.muster(game)){
+      // An imported Guard campaign must not receive free Marines, even
+      // when it is subsequently opened with Twin Drop alone.
+      c[field]=true
+      return
+    }
     const roles = ['rifleman','gunner','medic','rifleman']
     const count = Math.min(4,10-game.squad.length)
     for (let i=0; i<count; i++) {
       const weapon = ['rifle','mg','smg','rifle'][i]
-      const u = game.addRecruit({name:c.seed+'/muster/'+i,role:roles[i],weapon,armour:1,kit:'none',
+      const u = game.addRecruit({...(joint?{ironwake:true}:{}),name:c.seed+'/muster/'+i,role:roles[i],weapon,armour:1,kit:'none',
         rank:'Pvt.',history:'Astartes strike force.'})
       if (u) {
         game.party.add(u.id)

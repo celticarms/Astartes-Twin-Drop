@@ -43,7 +43,7 @@ export function sizeHand(matrix,start,grip,scale=1){
 
 // Keep the primary equipped. The native shooting step checks orders, line
 // of sight, movement, suppression and attack cadence for whichever hand acts.
-function installCombat(api,boot,types,pistol){
+function installCombat(api,boot,types,pistol,joint){
   const unit=boot?.hM?.prototype
   if(!unit?.stepShoot||!unit.stepTarget||!unit.spend||!unit.fire||!boot.eT){
     api.warn('This build lacks the infantry hooks for Bolt Pistols.')
@@ -62,7 +62,8 @@ function installCombat(api,boot,types,pistol){
   const {stepTarget,stepShoot,spend,fire}=unit
   const offhand=new WeakSet()
   const nextScan=new WeakMap()
-  const marine=(u,g)=>u.side==='friendly'&&!u.civilian&&(types.has(u.weaponKey)||g.squad?.includes(u))
+  const marine=(u,g)=>u.side==='friendly'&&!u.civilian&&
+    (joint?joint.marine(u):types.has(u.weaponKey)||g.squad?.includes(u))
   unit.stepTarget=function(dt,g,nav,blocked){
     if(this.ironwakeGear||types.get(this.weaponKey)==='guard')return stepTarget.apply(this,arguments)
     const gun=boot.eT[pistol]
@@ -133,7 +134,7 @@ function installCombat(api,boot,types,pistol){
     }
     if(this.ironwakeGear)return stepShoot.apply(this,arguments)
     const gun=boot.eT[pistol],blade=this.primary
-    if(!gun||!types.has(this.weaponKey)||this.side!=='friendly'||this.civilian||this.armGone?.L)
+    if(!gun||!types.has(this.weaponKey)||!marine(this,g)||this.armGone?.L)
       return stepShoot.call(this,dt,g,nav,moving)
     const mag=magazine(this,g),target=this.target
     const distance=target?.alive?target.pos.distanceTo(this.pos):Infinity
@@ -161,7 +162,7 @@ function installCombat(api,boot,types,pistol){
   }
 }
 
-export function installMelee(api,boot){
+export function installMelee(api,boot,joint){
   const types=new Map(Object.entries(actions).map(([key,k])=>[api.id+':'+key,k]))
   api.on('shot',(u,target,hit)=>{
     if(!hit||!types.has(u?.weaponKey)||!u.w?.melee||!target?.pos)return
@@ -170,7 +171,7 @@ export function installMelee(api,boot){
     api.playSound((sound?api.id+':'+sound:u.weaponKey)+'Hit',{x,z})
   })
   const pistol=api.id+':boltPistol'
-  installCombat(api,boot,types,pistol)
+  installCombat(api,boot,types,pistol,joint)
   const anim=boot?.a0y,proto=anim?.HandWeapons?.prototype
   if(!proto?.poseOne||!anim.POSES?.pistol||!anim.RECIPES){
     api.warn('Melee weapons will use the default hand pose on this build.')
@@ -261,7 +262,7 @@ export function installMelee(api,boot){
     sizeHand(matrix,offset,recipe.grip,maul?1.16:!backup&&u.weaponKey===fist?fistScale(u):1)
     a.wm?.fromArray(matrix,offset)
     if(a.mz&&a.wm)a.mz.set(...recipe.muzzle).applyMatrix4(a.wm)
-    if(!backup&&u.side==='friendly'&&!u.civilian)offhand.call(this,u,upper,a)
+    if(!backup&&u.side==='friendly'&&!u.civilian&&(!joint||joint.marine(u)))offhand.call(this,u,upper,a)
   }
   function poseBlade(u,upper,time,kind,a){
     if(kind==='smash'&&u.ironwakeGear?.rec?.kit==='shield'&&!u.armGone?.L)kind='maul'
