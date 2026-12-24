@@ -1,5 +1,4 @@
-// Presets are voluntary per Marine. The earlier primaries stay in the
-// campaign field while Indomitus weapons are out on loan.
+// Frozen 0.25.0 preset names for legacy campaigns and orders.
 export const kits={
   keep:['Current gun + Power Fist',null,'powerFist'],
   regularSword:['Current gun + Power Sword',null,'powerSword'],
@@ -16,17 +15,52 @@ export const kits={
   swordShield:['Power Sword + Storm Shield','swordShield','stormShield'],
   plasma:['Plasma Cannon + Power Fist','plasmaCannon','powerFist']
 }
-export function allowed(c,key,u){
-  if(!Object.hasOwn(kits,key))return false
-  const deathwing=c['mod:local.ironwake:chapter']?.name==='Dark Angels'
-  const original=c['mod:local.ironwake:wargear']?.[u.id]?.original||u.weaponKey
-  if(!kits[key][1])return !!original&&!/(?:combatKnife|chainsword|powerSword|swordShield|powerFist|thunderHammer|lightningClaw|chainfist)$/.test(original)&&
-    (deathwing||original!=='local.ironwake:plasmaCannon')
-  return key!=='plasma'||deathwing
+// Slot IDs are saved independently. Only the migration path reads preset IDs.
+const blades={
+  powerFist:'Power Fist',powerSword:'Power Sword',chainfist:'Chainfist',
+  lightningClaw:'Lightning Claw',thunderHammer:'Thunder Hammer',
+  chainsword:'Chainsword',combatKnife:'Combat Knife'
+}
+export const slots={
+  right:{stormBolter:'Storm Bolter',assaultCannon:'Assault Cannon',heavyFlamer:'Heavy Flamer',
+    plasmaCannon:'Plasma Cannon',original:'Stored Mk X gun',
+    bolter:'Bolter',boltPistol:'Bolt Pistol',boltRifle:'Bolt Rifle',boltCarbine:'Bolt Carbine',
+    marksmanCarbine:'Marksman Bolt Carbine',heavyBolter:'Heavy Bolter',
+    plasmaGun:'Plasma Gun',plasmaIncinerator:'Plasma Incinerator',pyreblaster:'Pyreblaster',
+    meltaRifle:'Melta Rifle',lascannon:'Lascannon',...blades},
+  left:{...blades,stormShield:'Storm Shield'},
+  shoulder:{none:'None',frag:'Cyclone • Frag',krak:'Cyclone • Krak'}
+}
+export function unpack(value){
+  if(typeof value==='string'&&Object.hasOwn(kits,value)){
+    const [,right,left,shoulder='none']=kits[value]
+    return {right:right==='swordShield'?'powerSword':right||'original',left,shoulder}
+  }
+  if(!value||Array.isArray(value)||typeof value!=='object')return null
+  for(const slot of Object.keys(slots)){
+    if(typeof value[slot]!=='string'||!Object.hasOwn(slots[slot],value[slot]))return null
+  }
+  return {right:value.right,left:value.left,shoulder:value.shoulder}
+}
+const standard=u=>unpack(u.role==='leader'?'sword':'fist')
+export function allowed(c,value,u){
+  const pick=unpack(value)
+  if(!pick)return false
+  const wing=c['mod:local.ironwake:chapter']?.name==='Dark Angels'
+  if(pick.right!=='original')return wing||pick.right!=='plasmaCannon'
+  const key=c['mod:local.ironwake:wargear']?.[u.id]?.original||u.weaponKey
+  return !!key&&!/(?:combatKnife|chainsword|powerSword|swordShield|powerFist|thunderHammer|lightningClaw|chainfist)$/.test(key)&&
+    (wing||key!=='local.ironwake:plasmaCannon')
+}
+function primaryKey(ns,pick,original){
+  if(pick.right==='original')return original
+  // Keep the existing shielded sword's weapon stats and saved ID.
+  if(pick.right==='powerSword'&&pick.left==='stormShield')return ns+'swordShield'
+  return ns+pick.right
 }
 export function cyclone(u,t,g,record){
-  if(record.cool>g.time||!t?.alive||u.side===t.side||u.armGone?.R||u.roe==='hold')return
-  const krak=record.kit==='krak'
+  if(record.cool>g.time||!t?.alive||u.side===t.side||u.roe==='hold')return
+  const krak=(record.slots?.shoulder??record.kit)==='krak'
   const {x,z}=t.pos,dist=Math.hypot(u.pos.x-x,u.pos.z-z)
   if(dist<6||dist>48)return
   record.cool=g.time+7
@@ -60,15 +94,27 @@ export function wargear(api,boot,joint){
     Object.assign(u,{weaponKey:key,w,fireMode:mode||w.mode,burstLeft:0,_cad:null,
       sidearm:false,reloading:0,ammo:null})
   }
+  function selection(g,u){
+    const rec=g.campaign[field]?.[u.id]
+    return unpack(rec?.slots??rec?.kit)||standard(u)
+  }
+  function accepts(c,value,u){
+    if(!allowed(c,value,u))return false
+    const p=unpack(value)
+    const primary=boot.eT[primaryKey(ns,p,c[field]?.[u.id]?.original||u.weaponKey)]
+    return !!primary&&!(p.right==='original'&&primary.melee)&&
+      (p.left==='stormShield'||!!boot.eT[ns+p.left]?.melee)
+  }
   function store(g,changes){
     const locker=g.campaign[field]
-    for(const [uid,kit] of Object.entries(changes)){
+    for(const [uid,value] of Object.entries(changes)){
       const u=g.squad.find(v=>String(v.id)===uid)
-      if(!u||u.dead||joint&&!joint.marine(u))continue
-      const saved=locker[uid]
-      locker[uid]={original:saved?.original||u.weaponKey,mode:saved?.mode||u.fireMode,kit,cool:0}
-      equip(u,kits[kit][1]?ns+kits[kit][1]:locker[uid].original)
-      applied.delete(u)
+      if(!u||u.dead||joint&&!joint.marine(u)||!accepts(g.campaign,value,u))continue
+      const saved=locker[uid],pick=unpack(value)
+      const original=saved?.original||u.weaponKey
+      if(saved?.slots&&Object.keys(slots).every(k=>pick[k]===saved.slots[k]))continue
+      locker[uid]={original,mode:saved?.mode||u.fireMode,slots:pick,cool:0}
+      equip(u,primaryKey(ns,pick,original))
     }
   }
   function apply(g,wearing){
@@ -77,29 +123,40 @@ export function wargear(api,boot,joint){
     for(const u of g.squad||[]){
       if(joint&&!joint.marine(u))continue
       const heavy=wearing(u)
-      if(heavy&&!locker[u.id]&&!u.dead)store(g,{[u.id]:u.role==='leader'?'sword':'fist'})
-      const rec=locker[u.id]
+      if(heavy&&!locker[u.id]&&!u.dead)store(g,{[u.id]:standard(u)})
+      let rec=locker[u.id]
       if(!heavy&&rec){
-        if(!u.dead)equip(u,rec.original,rec.mode)
-        delete locker[u.id]
-      }
-      if(heavy&&rec&&!allowed(g.campaign,rec.kit,u))rec.kit='fist'
-      const key=heavy&&rec?.kit,def=key&&kits[key]
-      const primary=def&&(def[1]?ns+def[1]:rec.original)
-      if(primary&&!u.dead&&u.weaponKey!==primary)equip(u,primary)
-      if(applied.get(u)!==rec||!heavy&&u.ironwakeGear){
-        if(def){
-          Object.defineProperty(u,'ironwakeGear',{value:{rec,off:ns+def[2],missile:def[3],
-            melee:key==='pair'||def[2]==='stormShield'},configurable:true})
-          applied.set(u,rec)
-        }else{
-          delete u.ironwakeGear
-          applied.delete(u)
+        if(!u.dead){
+          equip(u,rec.original,rec.mode)
+          if(u.weaponKey===rec.original&&rec.mode)u.fireMode=rec.mode
         }
+        delete locker[u.id]
+        rec=null
+      }
+      if(rec&&(rec.kit!==undefined||!rec.slots||applied.get(u)!==rec)){
+        const value=rec.slots??rec.kit
+        let pick=unpack(value)||standard(u)
+        if(!accepts(g.campaign,pick,u))pick.right='stormBolter'
+        rec.slots=pick
+        delete rec.kit
+      }
+      const p=rec?.slots
+      const primary=p&&primaryKey(ns,p,rec.original)
+      if(primary&&!u.dead&&u.weaponKey!==primary)equip(u,primary)
+      if(rec&&applied.get(u)!==rec){
+        Object.defineProperty(u,'ironwakeGear',{value:{
+          rec,off:ns+p.left,missile:p.shoulder==='none'?null:p.shoulder,
+          paired:p.right==='lightningClaw'&&p.left==='lightningClaw',
+          melee:!!boot.eT[primary]?.melee
+        },configurable:true})
+        applied.set(u,rec)
+      }else if(!rec&&u.ironwakeGear){
+        delete u.ironwakeGear
+        applied.delete(u)
       }
       const upper=u.body?.upper
       if(!upper)continue
-      if(def?.[3]&&u.body.indomitus){
+      if(u.ironwakeGear?.missile&&u.body.indomitus){
         if(!racks.has(upper)){
           const rack=boot.o(ns+'cycloneModel',[.52,.36,1.36])
           rack.rotation.y=-Math.PI/2
@@ -120,14 +177,37 @@ export function wargear(api,boot,joint){
     this.w=contact.get(this)
     return fire.apply(this,arguments)
   }
+  // A melee weapon's short reach must not set the Cyclone's sight range.
+  // Check the normal target first. Never redirect the primary weapon.
+  const stepTarget=proto.stepTarget,scans=new WeakMap()
+  proto.stepTarget=function(dt,g,nav,blocked){
+    const result=stepTarget.apply(this,arguments)
+    const gear=this.ironwakeGear
+    if(!gear?.missile||blocked||this.roe==='hold'||this.ducked||this.carrying||
+        this.downed||this.extracted||this.mounted||this.inCraft||!this.alive||
+        gear.rec.cool>g.time||(scans.get(this)??-1)>g.time)return result
+    scans.set(this,g.time+.2)
+    const explicit=this.order?.type==='attack'
+    let t=explicit?this.order.target:this.target
+    if(!explicit&&(!t?.alive||t.pos.distanceTo(this.pos)<6||t.pos.distanceTo(this.pos)>48))
+      t=g.findTarget?.(this,48)
+    if(t?.alive&&!t.civilian&&!this.hiddenFrom(t)&&this.roeOk(t,g)&&
+        !this.fogHides(t,g)&&this.losTo(t,nav,g.time))cyclone(this,t,g,gear.rec)
+    return result
+  }
   proto.stepShoot=function(dt,g,nav,moving){
     const kit=this.ironwakeGear,t=this.target
-    if(!kit||!t?.alive||this.armGone?.L)return old.apply(this,arguments)
+    if(!kit||!t?.alive)return old.apply(this,arguments)
     const melee=boot.eT[kit.off]
     const d=t.pos.distanceTo(this.pos)
-    if(kit.missile&&d>=6&&this.roe!=='hold'&&!this.ducked&&!this.carrying&&
-      !this._losGone&&this.roeOk(t,g)&&this.losTo(t,nav,g.time)&&!this.fogHides(t,g))cyclone(this,t,g,kit.rec)
-    if(kit.melee||!melee?.melee||d>melee.range)return old.apply(this,arguments)
+    const canStrike=!this.armGone?.L&&!kit.paired&&melee?.melee&&d<=melee.range
+    // A second blade has its own recovery. Paired claws retain their
+    // original bonus on the right-hand hit instead of a third attack.
+    if(!canStrike||kit.melee&&((kit.rec.nextStrike||0)>g.time||
+        d<=this.primary.range&&this.cool<=dt)){
+      if(kit.melee&&d>this.primary.range){this.cool=Math.max(0,this.cool-dt);return}
+      return old.apply(this,arguments)
+    }
     if((kit.rec.nextStrike||0)>g.time){
       // Keep the independent magazine, cadence and reload for the gun.
       // Don't discharge a heavy flamer or a plasma blast into the wielder.
@@ -153,9 +233,8 @@ export function wargear(api,boot,joint){
   api.on('shot',(u,t,hit,g)=>{
     const kit=u?.ironwakeGear
     if(!kit||!hit||!t?.alive||!t.damage)return
-    if(kit.rec.kit==='pair'&&u.w?.melee&&!u.armGone?.L)t.damage(75,u,g,{zone:'torso',ap:6,melee:true})
+    if(kit.paired&&u.w?.melee&&!u.armGone?.L)t.damage(75,u,g,{zone:'torso',ap:6,melee:true})
     if(u.weaponKey===ns+'chainfist'&&t.isVehicle)t.damage(115,u,g,{zone:'torso',ap:18,melee:true})
   })
-  return {store,apply,key:(g,id)=>g.campaign[field]?.[id]?.kit||
-    (g.squad.find(u=>u.id===id)?.role==='leader'?'sword':'fist')}
+  return {store,apply,selection,accepts}
 }

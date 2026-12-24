@@ -381,7 +381,7 @@ export function sizeMarines(api,range,scale,profile,joint) {
     if(!look || (player?look.kind!=='dropnaut':!look.garb?.startsWith(prefix))) return
     const heavy=player&&terms?.wearing(u)
     const shield=player&&!u.armGone?.L&&(heavy?
-      u.ironwakeGear?.off===api.id+':stormShield'||u.ironwakeGear?.rec?.kit==='shield':
+      u.ironwakeGear?.off===api.id+':stormShield':
       u.weaponKey===api.id+':swordShield')
     const state=previous.get(u)
     if(state&&(state.heavy!==heavy||state.shield!==shield)){
@@ -656,6 +656,9 @@ export default async function setup(api) {
   const {bikeBay}=await import(api.url+'bike-bay.js')
   const {pattern,terminators}=await import(api.url+'indomitus.js')
   const terms=terminators(api,native,sizes,joint)
+  // The shoulder rack is not a primary, so the weapon loader never requests it.
+  if(terms&&native?.k)try{await native.k([api.id+':cycloneModel'])}
+  catch(err){api.warn('Cyclone model unavailable: '+err.message)}
   const {postures}=await import(api.url+'posture.js')
   sizes.setPose(postures(native))
   const {brothers,brotherName,armouredArms}=await import(api.url+'brothers.js')

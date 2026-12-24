@@ -1,7 +1,7 @@
 {
   "id": "local.ironwake",
   "name": "Astartes | Twin Drop",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "optionalDeps": ["local.imperialguard"],
   "script": "main.js",
   "requires": {
@@ -12,5 +12,5 @@
       "table:WEAPONS"
     ]
   },
-  "description": "Choose one of 18 Loyalist or Chaos schemes. Deploy ten Marines in two pods or refit five Indomitus Terminators aboard ship. With Imperial Guard 0.7.0 and both scripts enabled, start with six Guardsmen and four Marines and recruit either faction. Uses internal game methods."
+  "description": "Deploy ten Marines in two pods or refit five Indomitus Terminators aboard ship. Choose each Terminator’s right hand, left hand and shoulder launcher separately. Includes 18 Loyalist and Chaos schemes. Enable Imperial Guard 0.7.0 and both scripts for mixed campaigns. Uses internal game methods."
 }

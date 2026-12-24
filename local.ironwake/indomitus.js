@@ -1,4 +1,4 @@
-import {kits,allowed,wargear} from './wargear.js'
+import {slots,wargear} from './wargear.js'
 // Ship refit and teleport insertion for the 20261219 rig. The campaign stores
 // team and soldier ids only. Weapons, health and veterancy stay on the units.
 export function pattern(source,choice,mark){
@@ -117,9 +117,10 @@ export function terminators(api,boot,sizes,joint){
   const convert=api.registerOrder('refitIndomitus',(g,id,chosen,changes={})=>{
     const t=teamOf(g,id)
     if(!t||busy(g))return 'Complete the current mission first.'
+    if(!changes||Array.isArray(changes)||typeof changes!=='object')return 'Invalid armoury selection.'
     for(const [uid,k] of Object.entries(changes)){
       const u=g.squad.find(v=>String(v.id)===uid)
-      if(!eligible(u)||!aboard(g,u)||!t.ids.includes(u.id)||Array.isArray(chosen)&&!chosen.includes(u.id)||!allowed(g.campaign,k,u))
+      if(!eligible(u)||!aboard(g,u)||!t.ids.includes(u.id)||Array.isArray(chosen)&&!chosen.includes(u.id)||!armoury.accepts(g.campaign,k,u))
         return 'Invalid armoury selection.'
     }
     if(chosen==='gear'){
@@ -132,6 +133,9 @@ export function terminators(api,boot,sizes,joint){
     sync(g)
     system.refresh?.(g.campaign)
     sizes.system.update(g)
+    // Plate replacement swaps the upper mesh. Attach the pod before the
+    // next tick, including when the ship is paused.
+    armoury.apply(g,wearing)
     system.heads?.draw()
     g.ui?.refreshRoster?.()
     return null
@@ -228,18 +232,26 @@ function refitMenu(current,isHeavy,convert,system,eligible,joint){
   css.textContent=`
     .iw-refit{display:flex;align-items:center;gap:8px;margin:6px 0;color:#e6d4ac}
     .iw-refit button{flex:1;min-height:32px}
-    #iw-plate{margin:auto;box-sizing:border-box;width:min(670px,94vw);max-height:88vh;overflow:auto;
+    #iw-plate{margin:auto;box-sizing:border-box;width:min(1020px,96vw);max-height:88vh;overflow:auto;
       border:1px solid #9c8659;background:#10191e;color:#ecf2ee;padding:22px;font:15px/1.45 system-ui}
     #iw-plate::backdrop{background:#03070bcc}
     #iw-plate h2{margin:0 0 6px;font-size:23px;color:#eddbb3}
     #iw-plate p{margin:10px 0;color:#b6c8cc}
-    #iw-plate label{display:flex;align-items:center;gap:8px;padding:6px;border-bottom:1px solid #2a393f;flex-wrap:wrap}
-    #iw-plate select{background:#111f26;font:13px system-ui;color:#f3ebd6;border:1px solid #596768;padding:5px;width:232px}
-    #iw-plate select:disabled{opacity:.45}
-    #iw-plate label:has(:checked){background:#213c34}
+    #iw-plate .iw-line{display:grid;grid-template-columns:minmax(200px,1.5fr) 1.25fr 1fr 1fr;align-items:center;
+      gap:10px;padding:8px;border-bottom:1px solid #354746}
+    #iw-plate label{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+    #iw-plate select{background:#111f26;font:14px system-ui;color:#f3ebd6;border:1px solid #596768;
+      border-radius:3px;padding:7px 4px;width:100%;min-width:0;box-sizing:border-box}
+    #iw-plate select:disabled{opacity:.4}
+    #iw-plate .iw-line:has(:checked){background:#1b3430}
+    #iw-plate .iw-slot{display:block;color:#dec58e;text-transform:uppercase;font-size:11px;letter-spacing:1px}
+    #iw-plate .iw-slot select{display:block;margin-top:4px;letter-spacing:normal;text-transform:none}
+    #iw-plate .iw-name{display:flex;flex-direction:column;gap:2px}
+    @media(max-width:820px){#iw-plate .iw-line{grid-template-columns:repeat(3,minmax(0,1fr))}
+      #iw-plate .iw-person{grid-column:1/-1}#iw-plate footer{flex-wrap:wrap}}
     #iw-plate input{accent-color:#e1bb76;width:16px;height:16px}
-    #iw-plate small{margin-left:auto;text-transform:uppercase;color:#abc0c6}
-    #iw-plate footer{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:16px}
+    #iw-plate small{text-transform:uppercase;color:#abc0c6;font-size:11px}
+    #iw-plate footer{position:sticky;bottom:0;background:#10191e;display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:12px 0}
     #iw-plate output{margin-right:auto;color:#e9cc91}
     #iw-plate [role=alert]{color:#ffbd86}
   `
@@ -264,18 +276,34 @@ function refitMenu(current,isHeavy,convert,system,eligible,joint){
       box.checked=revert||rows.length<5
       box.disabled=revert
       role.textContent=u.role
-      const gear=document.createElement('select')
-      gear.setAttribute('aria-label',u.name+' • Weapons')
-      for(const [key,[name]] of Object.entries(kits))if(allowed(g.campaign,key,u))gear.add(new Option(name,key))
-      const current=system.armoury.key(g,id)
-      if(allowed(g.campaign,current,u))gear.value=current
+      const line=document.createElement('div'),name=document.createElement('span')
+      line.className='iw-line'
+      line.dataset.iwUnit=String(id)
+      label.className='iw-person'
+      name.className='iw-name'
+      name.append(u.name,role)
+      const gear={},current=system.armoury.selection(g,u)
       const face=document.createElement('canvas')
       face.className='iw-mini'
       const paint=()=>system.heads?.paint(face,g.campaign['mod:local.ironwake:chapter'],box.checked,u.role==='medic',false)
       box.onchange=()=>{paint();refresh()}
       paint()
-      label.append(box,face,u.name,role,gear)
-      pick('div').append(label)
+      label.append(box,face,name)
+      line.append(label)
+      for(const [slot,caption] of Object.entries({right:'Right hand',left:'Left hand',shoulder:'Shoulder'})){
+        const field=document.createElement('label'),select=document.createElement('select')
+        field.className='iw-slot'
+        select.dataset.iwSlot=slot
+        select.setAttribute('aria-label',u.name+' • '+caption)
+        for(const [value,title] of Object.entries(slots[slot])){
+          if(system.armoury.accepts(g.campaign,{...current,[slot]:value},u))select.add(new Option(title,value))
+        }
+        if([...select.options].some(opt=>opt.value===current[slot]))select.value=current[slot]
+        gear[slot]=select
+        field.append(caption,select)
+        line.append(field)
+      }
+      pick('div').append(line)
       rows.push({box,id,gear})
     }
     const selected=()=>rows.filter(r=>r.box.checked).map(r=>r.id)
@@ -285,14 +313,16 @@ function refitMenu(current,isHeavy,convert,system,eligible,joint){
     issue.textContent=revert?'Restore Mk X':'Convert squad'
     function refresh(){
       const n=selected().length
-      for(const row of rows)row.gear.disabled=!row.box.checked
+      for(const row of rows)for(const select of Object.values(row.gear))select.disabled=!row.box.checked
       pick('output').textContent=revert?'':n+' / 5'
       issue.disabled=!revert&&n!==5
       pick('[role=alert]').textContent=busy(g)?'Refit is available between missions.':!revert&&rows.length<5?'Assign at least five Marines to this team.':''
+      change.disabled=!!busy(g)
       if(busy(g))issue.disabled=true
     }
     function commit(onlyGear){
-      const choices=Object.fromEntries(rows.filter(r=>r.box.checked).map(r=>[r.id,r.gear.value]))
+      const choices=Object.fromEntries(rows.filter(r=>r.box.checked).map(r=>[r.id,
+        Object.fromEntries(Object.entries(r.gear).map(([slot,el])=>[slot,el.value]))]))
       const err=convert(g,t.id,onlyGear?'gear':revert?null:selected(),onlyGear||!revert?choices:{})
       if(err){pick('[role=alert]').textContent=err;return}
       dlg.close()

@@ -122,7 +122,7 @@ function installCombat(api,boot,types,pistol,joint){
     }
   }
   unit.stepShoot=function(dt,g,nav,moving){
-    if(types.get(this.weaponKey)==='guard'||this.ironwakeGear?.rec?.kit==='shield'){
+    if(types.get(this.weaponKey)==='guard'||this.ironwakeGear?.melee){
       // Orders and handoffs can retain a target outside sword reach.
       // The native firing step assumes selection already checked range.
       if(!this.target?.alive||this.target.pos.distanceTo(this.pos)>this.primary.range){
@@ -197,21 +197,22 @@ export function installMelee(api,boot,joint){
     const batch=this.kind(id),out=batch.im.instanceMatrix
     if(batch.n>=out.count)return
     const aim=Math.min(1,a.aim||0),kick=a.recoil||0
-    const sword=other?.endsWith(':powerSword')
-    const x=leftFist?.498:tower?.55:guard?.47:other?-.45:-.41+.13*aim
+    const x=tower?.55:guard?.47:leftFist?.498:other?-.45:-.41+.13*aim
     const y=leftFist?-.011+.087*aim:guard?(tower?.078:.09)+.065*aim:other?.16:.082+.276*aim
     const z=leftFist?.25+.092*aim:tower?.34:guard?.385:other?.45:.255+.275*aim-.046*kick
-    const pitch=guard?.06:other?(sword?-.94:.45-aim*.36):.54*(1-aim)-.13*kick
+    const long=other&&['cut','smash','thrust'].includes(types.get(other))
+    const pitch=guard?.06:other?(long?-1.12:.45-aim*.36):.54*(1-aim)-.13*kick
     anim.POSE_MATH.weaponLocal(pitch,guard?.115:other?-.12:-.61+.65*aim,guard?.05:0,x,y,z,recipe.grip,local)
     body??=a.wm.clone()
     hand??=a.wm.clone()
     const offset=batch.n*16
     hand.fromArray(local).premultiply(body.fromArray(upper)).toArray(out.array,offset)
-    sizeHand(out.array,offset,recipe.grip,tower?1.28:other===fist?fistScale(u):guard?1.15:1)
+    sizeHand(out.array,offset,recipe.grip,tower?1.28:other===fist?fistScale(u):
+      types.get(other)==='smash'?1.16:guard?1.15:1)
     batch.n++
     batch.nu++
     const ik=a.ik
-    if(guard||leftFist){
+    if(guard||leftFist||u.ironwakeGear){
       // Mirror the portrait stance. Reconstruct from the cached weapon
       // matrix even when the game reuses the previous animation frame.
       const grip=anim.RECIPES[a.hlId].grip
@@ -232,12 +233,11 @@ export function installMelee(api,boot,joint){
     if(u.ironwakeGear&&!kind&&a&&!u.sidearm&&u.drawn!=='knife'){
       const type=u.primary?.cls,prev=poses[type]
       const underslung=u.weaponKey===cannon&&!!prev&&!!anim.RECIPES[cannon+'Model']
-      const leftFist=underslung||!!(u.ironwakeGear.off===fist&&prev&&anim.RECIPES[u.primary?.prop])
-      if(prev)poses[type]=underslung?cradle:leftFist?
-        {...poses.pistol,low:[-.48,.104,.36],aim:[-.42,.32,.48],ly:.09,lp:.36}:
-        {...poses.pistol,low:[.38,.18,.38],aim:[.32,.34,.49],ly:-.24,lp:.24}
+      const leftFist=u.ironwakeGear.off!==api.id+':stormShield'
+      if(prev)poses[type]=underslung?cradle:
+        {...poses.pistol,low:[-.48,.104,.36],aim:[-.42,.32,.48],ly:.09,lp:.36}
       try{base.call(this,u,upper,time)}finally{if(prev)poses[type]=prev}
-      if(leftFist&&(a.hlId!==u.primary.prop||!a.hl))return
+      if(a.hlId!==u.primary.prop||!a.hl||!anim.RECIPES[a.hlId])return
       offhand.call(this,u,upper,a,leftFist)
       return
     }
@@ -258,15 +258,17 @@ export function installMelee(api,boot,joint){
     const matrix=batch.im.instanceMatrix.array,offset=count*16
     // Keep the Mk X hammer at its original size. On Indomitus the
     // handle and head grow with the suit, centred on the same grip.
-    const maul=!backup&&kind==='smash'&&u.ironwakeGear?.rec?.kit==='shield'
+    const maul=!backup&&kind==='smash'&&!!u.ironwakeGear
     sizeHand(matrix,offset,recipe.grip,maul?1.16:!backup&&u.weaponKey===fist?fistScale(u):1)
     a.wm?.fromArray(matrix,offset)
     if(a.mz&&a.wm)a.mz.set(...recipe.muzzle).applyMatrix4(a.wm)
-    if(!backup&&u.side==='friendly'&&!u.civilian&&(!joint||joint.marine(u)))offhand.call(this,u,upper,a)
+    if(!backup&&u.side==='friendly'&&!u.civilian&&(!joint||joint.marine(u)))
+      offhand.call(this,u,upper,a,!!u.ironwakeGear&&u.ironwakeGear.off!==api.id+':stormShield')
   }
   function poseBlade(u,upper,time,kind,a){
-    if(kind==='smash'&&u.ironwakeGear?.rec?.kit==='shield'&&!u.armGone?.L)kind='maul'
-    const [x,y,z,lp,ly]=motion(kind==='guard'&&u.armGone?.L?'cut':kind,a)
+    if(kind==='smash'&&u.ironwakeGear)kind='maul'
+    const [lateral,y,z,lp,ly]=motion(kind==='guard'&&u.armGone?.L?'cut':kind,a)
+    const x=u.ironwakeGear?-Math.abs(lateral):lateral
     const grip=[x,y,z],aim=a.aim,blade=a.blade,prior=poses.melee
     // The game calculates the instance and both hand targets synchronously.
     // Use the one-handed solver so the left hand never reaches for the blade.
