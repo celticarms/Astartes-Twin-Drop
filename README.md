@@ -2,12 +2,12 @@
 
 A fan-made Space Marine mod for Dropnauts. Choose one of nine Loyalist Chapters or nine Chaos Legions at campaign setup. Your colours carry over to armour, drop pods, vehicles and aircraft. Opposing Marine squads fight for the other side and each squad wears a single scheme.
 
-**[Download version 0.26.0](https://github.com/celticarms/Astartes-Twin-Drop/releases/tag/v0.26.0)**
+**[Download version 0.26.1](https://github.com/celticarms/Astartes-Twin-Drop/releases/tag/v0.26.1)**
 
 ## First deployment
 
 1. Back up your campaign. In Dropnauts, open **Mods → Open mods folder**.
-2. Extract `Astartes-Twin-Drop-0.26.0.zip` there. Check that the path ends in `mods/local.ironwake/mod.json`. Keep only one copy of the mod enabled.
+2. Extract `Astartes-Twin-Drop-0.26.1.zip` there. Check that the path ends in `mods/local.ironwake/mod.json`. Keep only one copy of the mod enabled.
 3. Enable **Astartes | Twin Drop**, approve **Run code** for this version and select **Reload mods**.
 4. Start a new campaign. Select the Chapter button above the crew, choose your side and colours and confirm. Your choice stays with the campaign.
 
@@ -23,9 +23,9 @@ Build your loadout in the Armoury. The arsenal includes bolt weapons, plasma gun
 
 ## Compatibility
 
-Version 0.26.0 gives each Terminator separate right-hand, left-hand and shoulder slots. Aboard ship, open Teams and select Indomitus refit. Choose a weapon or shield for the left hand and None, Cyclone Frag or Cyclone Krak for the shoulder. Select Apply weapons to change gear without leaving Terminator armour. Plasma Cannons remain exclusive to Deathwing.
+Version 0.26.1 fixes the Terminator refit dropdowns opening behind the squad window. You can now click the right-hand, left-hand and shoulder options directly. Aboard ship, open Teams and select Indomitus refit. Choose a weapon or shield for the left hand and None, Cyclone Frag or Cyclone Krak for the shoulder. Select Apply weapons to change gear without leaving Terminator armour. Plasma Cannons remain exclusive to Deathwing.
 
-A single-player Steam test on build 27638004 used an isolated test ID. All 15 selections survived a save and reload, and restoring Mk X returned all ten original weapons. Combat, co-op and existing saves under the public ID still need live verification.
+Tested with mouse clicks on Steam build 27638004 in an isolated single-player campaign. All three choices remained selected after Apply weapons and reopening the menu. The other four Terminators kept their gear. Co-op remains unverified.
 
 The mod uses internal game interfaces. Game updates and other mods that change the same interfaces can affect compatibility. Voraxis Hive is optional and distributed separately.
 

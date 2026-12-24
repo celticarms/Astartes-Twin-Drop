@@ -243,6 +243,7 @@ function refitMenu(current,isHeavy,convert,system,eligible,joint){
     #iw-plate select{background:#111f26;font:14px system-ui;color:#f3ebd6;border:1px solid #596768;
       border-radius:3px;padding:7px 4px;width:100%;min-width:0;box-sizing:border-box}
     #iw-plate select:disabled{opacity:.4}
+    #iw-plate > .gsel{z-index:100;pointer-events:auto}
     #iw-plate .iw-line:has(:checked){background:#1b3430}
     #iw-plate .iw-slot{display:block;color:#dec58e;text-transform:uppercase;font-size:11px;letter-spacing:1px}
     #iw-plate .iw-slot select{display:block;margin-top:4px;letter-spacing:normal;text-transform:none}
@@ -332,7 +333,16 @@ function refitMenu(current,isHeavy,convert,system,eligible,joint){
     issue.onclick=()=>commit(false)
     change.onclick=()=>commit(true)
     pick('[data-close]').onclick=()=>dlg.close()
-    dlg.onclose=()=>dlg.remove()
+    // Dropnauts appends its fixed list to body, which is inert behind a
+    // modal dialog. Move only this dialog's open list before the next paint.
+    // Keep the game's positioning, scrolling, keyboard and click handlers.
+    const menus=new MutationObserver(records=>{
+      if(!dlg.open||!records.some(({target})=>target.matches('select[data-iw-slot][aria-expanded="true"]')))return
+      const list=document.querySelector('body > .gsel[data-gsel][role="listbox"]')
+      if(list)dlg.append(list)
+    })
+    menus.observe(dlg,{subtree:true,attributes:true,attributeFilter:['aria-expanded']})
+    dlg.onclose=()=>{menus.disconnect();dlg.remove()}
     dlg.onkeydown=e=>e.stopPropagation()
     refresh()
     document.body.append(dlg)

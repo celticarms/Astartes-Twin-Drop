@@ -1,7 +1,7 @@
 {
   "id": "local.ironwake",
   "name": "Astartes | Twin Drop",
-  "version": "0.26.0",
+  "version": "0.26.1",
   "optionalDeps": ["local.imperialguard"],
   "script": "main.js",
   "requires": {
