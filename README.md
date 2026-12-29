@@ -2,18 +2,18 @@
 
 A fan-made Space Marine mod for Dropnauts. Choose one of nine Loyalist Chapters or nine Chaos Legions at campaign setup. Your colours carry over to armour, drop pods, vehicles and aircraft. Opposing Marine squads fight for the other side and each squad wears a single scheme.
 
-**[Download version 0.26.1](https://github.com/celticarms/Astartes-Twin-Drop/releases/tag/v0.26.1)**
+**[Download version 0.26.2](https://github.com/celticarms/Astartes-Twin-Drop/releases/tag/v0.26.2)**
 
 ## First deployment
 
 1. Back up your campaign. In Dropnauts, open **Mods → Open mods folder**.
-2. Extract `Astartes-Twin-Drop-0.26.1.zip` there. Check that the path ends in `mods/local.ironwake/mod.json`. Keep only one copy of the mod enabled.
+2. Extract `Astartes-Twin-Drop-0.26.2.zip` there. Check that the path ends in `mods/local.ironwake/mod.json`. Keep only one copy of the mod enabled.
 3. Enable **Astartes | Twin Drop**, approve **Run code** for this version and select **Reload mods**.
 4. Start a new campaign. Select the Chapter button above the crew, choose your side and colours and confirm. Your choice stays with the campaign.
 
 ## Playing alongside the Imperial Guard
 
-With Imperial Guard 0.7.0 enabled, you can recruit and command both forces in one campaign. Load Guard first and approve both scripts. A new mixed campaign starts with six Guardsmen and four Marines. Each keeps their own armour and health, even when you swap weapons. Only Marines can refit as Terminators. Mixed squads use the game’s standard voices.
+With Imperial Guard 0.7.1 enabled, you can recruit and command both forces in one campaign. Load Guard first and approve both scripts. A new mixed campaign starts with six Guardsmen and four Marines. Each keeps their own armour and health, even when you swap weapons. Only Marines can refit as Terminators. Mixed squads use the game’s standard voices.
 
 ## In the field
 
@@ -23,9 +23,9 @@ Build your loadout in the Armoury. The arsenal includes bolt weapons, plasma gun
 
 ## Compatibility
 
-Version 0.26.1 fixes the Terminator refit dropdowns opening behind the squad window. You can now click the right-hand, left-hand and shoulder options directly. Aboard ship, open Teams and select Indomitus refit. Choose a weapon or shield for the left hand and None, Cyclone Frag or Cyclone Krak for the shoulder. Select Apply weapons to change gear without leaving Terminator armour. Plasma Cannons remain exclusive to Deathwing.
+Version 0.26.2 restores compatibility with Steam build 27744807, including Marine armour, weapon rendering and vehicle controls. For mixed campaigns, update Imperial Guard to 0.7.1. Aboard ship, open Teams and select Indomitus refit. Choose a weapon or shield for the left hand and None, Cyclone Frag or Cyclone Krak for the shoulder. Select Apply weapons to change gear without leaving Terminator armour. Plasma Cannons remain exclusive to Deathwing.
 
-Tested with mouse clicks on Steam build 27638004 in an isolated single-player campaign. All three choices remained selected after Apply weapons and reopening the menu. The other four Terminators kept their gear. Co-op remains unverified.
+The combined Steam test passed on build 27744807. Offline checks covered mixed recruitment, gear, Terminator refits and save restoration. Co-op remains unverified.
 
 The mod uses internal game interfaces. Game updates and other mods that change the same interfaces can affect compatibility. Voraxis Hive is optional and distributed separately.
 

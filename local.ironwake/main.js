@@ -628,7 +628,10 @@ export default async function setup(api) {
   const three = urls.find(x=>x?.startsWith(base) && /\/three-[\w-]+\.js$/.test(x))
   const boot=urls.find(x=>x?.startsWith(base) && /\/boot-[\w-]+\.js(?:\?.*)?$/.test(x))
   let T,library,paint,buildBody,native,attachVehicleCard,specialFile,active=false
-  try { T=await import(three || base+'three-DNGhLaq4.js') }
+  try { T=await import(three || base+'three-BqrrMk75.js')
+    // Steam 27744807 moved Mesh, Box3, InstancedMesh and material exports.
+    if(T.O?.type==='MeshStandardMaterial' && T.w?.prototype && T.ae===2)
+      T={...T,K:T.O,v:T.w,r:T.t,a5:T.a6,ac:T.ad,ad:T.ae} }
   catch (err) { api.warn('Using stock pod art: '+err.message) }
   try {
     const {engine}=await import(api.url+'build.js')
@@ -692,7 +695,7 @@ export default async function setup(api) {
   }catch(err){api.warn('Using legacy vehicle meshes: '+err.message)}
   const heavy=transporter(api,native,T,fleet)
   const bay=bikeBay(api,native,terms)
-  gunshipLabels(api)
+  gunshipLabels(api,!!native && specialFile!=='weapons-special-BdFFVJwA.js')
   const drops=enemyDrops(api,data.schemes,T?colors=>makePods(T,colors,fleet):null)
   api.registerSystem(marineTeams(api.id,spec,buildBody,drops,u=>{
     sizes.size(u)
@@ -871,3 +874,4 @@ export function makePods(T,colors,fleet) {
     }
   }
 }
+

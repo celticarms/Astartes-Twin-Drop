@@ -258,9 +258,9 @@ export function fitGunships(api,colors,fleet){
   try {patch(slots)} catch(err) {patch(original);throw err}
 }
 
-export function gunshipLabels(api) {
+export function gunshipLabels(api,legacyLift) {
   api.define({
-    'p.vehicles-system.kestrel_lift':'{icon}Vehicle lift',
+    ...(legacyLift ? {'p.vehicles-system.kestrel_lift':'{icon}Vehicle lift'} : {}),
     'p.vehicles-system.the_kestrel_hooks_this_vehicle_whe':'Request a dropship to lift this vehicle from its current position to the garage ({slingSortieFuel} supply).',
     'p.vehicles-system.vehicle_drop_fuel_kestrel_sling':'Vehicle Drop<small>{slingSortieFuel} SUPPLY · Dropship sling</small>',
     'p.motorpool.no_vehicles_aboard_vehicles_near_t':'No vehicles aboard. A dropship can recover a vehicle near the landing zone during extraction.',
@@ -308,3 +308,5 @@ export function gunshipLabels(api) {
     'p.views-planet.td_landing_queued_tip':'Descent begins when the gunship docks.'
   })
 }
+
+

@@ -320,20 +320,21 @@ export function installHangar(api,boot,T,bay,heavy,pods,chapter){
     .hp .iw-transporter small {display:block;margin-top:4px;line-height:1.25;color:var(--text-2)}
     .hp .iw-transporter [hidden] {display:none}
 
-    /* Keep the status, order groups and recovery cost reachable on short HUDs.
+    /* Legacy HUD only. The redesigned vehicle orders have their own grid.
+       Keep the status, order groups and recovery cost reachable on short HUDs.
        The native orders use a wrapping column, which overflows to the right. */
-    #card.hud-card--veh:not(.is-hud-cl) > .vcp {
+    #card.hud-card--veh:not(.is-hud-cl):has(.vcp-foot) > .vcp {
       min-height:86px;flex:1 1000 auto;gap:6px;overflow-y:auto;
       padding:5px 12px;overflow-wrap:anywhere
     }
-    #card.hud-card--veh .vcp > * {flex:none;min-width:0}
+    #card.hud-card--veh:has(.vcp-foot) .vcp > * {flex:none;min-width:0}
     #card.hud-card--veh .vcp .vcp-hero {
       grid-template-columns:84px minmax(0,1fr);gap:9px
     }
     #card.hud-card--veh .vcp .vcp-art {width:84px;height:66px}
     #card.hud-card--veh .vcp .vcp-hero__txt {gap:2px}
-    #card.hud-card--veh .vcp .vcp-seats {font-size:12px;white-space:normal}
-    #card.hud-card--veh:not(.is-hud-cl) > .vcp-acts {
+    #card.hud-card--veh:has(.vcp-foot) .vcp .vcp-seats {font-size:12px;white-space:normal}
+    #card.hud-card--veh:not(.is-hud-cl) > .vcp-acts:not(.dz-ord) {
       display:grid;grid-template-columns:minmax(0,1fr);gap:3px;
       width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0;
       align-content:start;flex:0 1 auto;min-height:56px;
@@ -447,7 +448,10 @@ export function installHangar(api,boot,T,bay,heavy,pods,chapter){
         if(why&&!note){
           note=document.createElement('span')
           note.className='iw-lift-note'
-          lift.before(note)
+          // The new three-column orders grid must contain only its native controls.
+          const body=lift.closest('.dz-ord') && card.querySelector('.vcp')
+          if(body)body.append(note)
+          else lift.before(note)
         }
         if(note&&note.dataset.tip!==(why||'')){
           note.dataset.tip=why||''

@@ -1,6 +1,7 @@
 // Private renderer and equipment access. Never infer an unknown build from
 // a minified key alone. Keep the older adapter for existing installations.
 const bundles={
+  'boot-CV1g4MUk.js':'weapons-special-BdFFVJwA.js',
   'boot-CrqmEBoS.js':'weapons-special-DgAEzHIH.js',
   'boot-edMHXMsK.js':'weapons-special-DVTetVWt.js',
   'boot-Bz8EROwG.js':'weapons-special-BPsmW5kO.js',
@@ -21,6 +22,24 @@ export async function engine(base,boot){
 }
 
 export function bridge(url,b){
+  // Steam 27744807. Compare native constructors and live table identities
+  // before touching a prototype or registering an aircraft refit.
+  if(url.endsWith('/boot-CV1g4MUk.js')){
+    if(!b.ab6?.HandWeapons||!b.ab6.ArmRig||!b.hE?.prototype?.stepShoot||
+       !b.Bo?.kestrel||b.ab1?.CRAFT!==b.Bo||!b.hf?.buggy||b.ab2?.VEHICLES!==b.hf||
+       !b.HW?.prototype?.putProp||b.ab2.Vehicle!==b.HW||!b.fo?.unarmed||
+       b.aa_?.WEAPONS!==b.fo||b.aa_.Unit!==b.hE||b.aa_.buildBody!==b.g||
+       !b.sI||!b.a3m||!b.abv?.podSpots||!b.abx?.slungDown||
+       ![b.g,b.o,b.u,b.ek,b.a9X?.applyKit,b.j5,b.a8J?.prototype?.roomLine,
+         b.Y4,b.A2,b.wn,b.IU,b.GI,b.wD,b.ab0?.variantProp].every(f=>typeof f==='function'))return
+    return {
+      e:b.g,qC:b.sI,YP:b.a3m,a0y:b.ab6,hM:b.hE,D7:b.HW,eT:b.fo,
+      a0t:b.ab1,$r:b.a9X,a0u:b.ab2,a0Y:b.abx,xi:b.Bo,SB:b.Y4,DF:b.hC,
+      UO:b._U,_i:b.a8J,gp:b.hf,k:b.o,o:b.u,dK:b.ek,hG:b.j5,
+      s_:b.wn,Ek:b.IU,wv:b.A2,BX:b.GI,a0W:b.abv,
+      vehicleJobs:b.wD,variantProp:b.ab0.variantProp,audio:b.Iy
+    }
+  }
   // Steam 27638004. Compare native constructors and live table identities
   // before touching a prototype or registering an aircraft refit.
   if(url.endsWith('/boot-CrqmEBoS.js')){
