@@ -695,7 +695,7 @@ export default async function setup(api) {
   }catch(err){api.warn('Using legacy vehicle meshes: '+err.message)}
   const heavy=transporter(api,native,T,fleet)
   const bay=bikeBay(api,native,terms)
-  gunshipLabels(api,!!native && specialFile!=='weapons-special-BdFFVJwA.js')
+  gunshipLabels(api,!!native && !['weapons-special-BdFFVJwA.js','weapons-special-DTznl0dK.js'].includes(specialFile))
   const drops=enemyDrops(api,data.schemes,T?colors=>makePods(T,colors,fleet):null)
   api.registerSystem(marineTeams(api.id,spec,buildBody,drops,u=>{
     sizes.size(u)
